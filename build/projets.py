@@ -57,6 +57,12 @@ PROJETS = [
                "A return-to-play module tracks, week by week after an absence of at least 14 days, each indicator relative to the player's pre-absence reference."],
               [("wf_interne_externe.webp", "Charge interne (sRPE) contre charge externe (distance GPS), un point par joueuse et par jour.", "Internal load (sRPE) vs external load (GPS distance), one dot per player per day (chart in French)."),
                ("wf_retour_au_jeu.webp", "Retour au jeu : chaque semaine après une absence, en pourcentage de la référence de la joueuse.", "Return to play: each week after an absence, as a percentage of the player's reference (chart in French).")]),
+            S("Titulaires et non-titulaires : un manque jamais rattrapé", "Starters and non-starters: a gap never made up",
+              ["SoccerMon ne donne ni feuilles de match ni minutes jouées : les rôles sont déduits du GPS, avec une règle fixée avant de regarder les résultats (titulaire : l'une des 11 plus grandes distances de l'équipe un jour de match ; non-titulaire : moins de 5 km). Chaque joueuse est comparée à elle-même : 37 joueuses, 912 cycles allant d'un match au suivant.",
+               "Sur un cycle, une non-titulaire fait la moitié du sprint qu'elle fait quand elle débute (rapport 0,50, intervalle à 95 % de 0,34 à 0,78), 63 % de la haute intensité et 69 % de la distance. Les jours d'entraînement suivants ne compensent pas : elle y fait autant que lorsqu'elle a joué (distance × 1,02). Une analyse exploratoire, à confirmer avec de vraies feuilles de match."],
+              ["SoccerMon has no team sheets or minutes played, so roles are inferred from GPS with a rule set before looking at the results (starter: one of the team's 11 longest distances on a match day; non-starter: under 5 km). Each player is compared with herself: 37 players, 912 cycles from one match to the next.",
+               "Over a cycle, a non-starter does half the sprinting she does when she starts (ratio 0.50, 95% interval 0.34 to 0.78), 63% of the high-intensity running and 69% of the distance. The following training days do not make up for it: she does as much as when she played (distance × 1.02). An exploratory analysis, to be confirmed with real team sheets."],
+              [("wf_non_titulaires.webp", "Charge d'un cycle de match, non-titulaire rapportée à titulaire, chez la même joueuse (graphique en anglais).", "Match-cycle load, non-starter relative to starter, for the same player.")]),
             S("Une piste de recherche, sans conclusion forcée", "A research lead, without a forced conclusion",
               ["Sur 155 blessures déclarées, l'ACWR médian monte à peine dans les 21 jours précédents (environ 0,95 → 1,07) et le wellness ne baisse pas. Dans ces données, le questionnaire n'anticipe pas les blessures déclarées : je le publie tel quel."],
               ["Across 155 reported injuries, the median ACWR barely rises in the 21 days before (about 0.95 → 1.07) and wellness does not drop. In this data, the questionnaire does not anticipate reported injuries: I publish it as it is."],
@@ -222,6 +228,12 @@ PROJETS = [
                "De même, viser son côté naturel ou le côté opposé ne change rien de démontrable, et l'avantage des tirs hauts reste incertain sur 77 tirs."],
               ["Conversion in matches: 76.2% for women, 75.1% for men. The gap is not significant, as expected: about 1,070 penalties per group would be needed to detect a 5-point gap. The power calculation is published with the result, so that a null result stays honest.",
                "Likewise, aiming for the natural side or the opposite side makes no demonstrable difference, and the advantage of high shots remains uncertain on 77 shots."]),
+            S("La barre à battre pour prédire un penalty", "The bar to beat when predicting a penalty",
+              ["Des outils annoncent prédire la direction d'un penalty. Avant de juger un score, il faut savoir ce que donnent des règles simples. Sur les 355 penalties féminins cadrés en match : deviner au hasard, 33 % ; choisir selon la répartition habituelle, 46 % ; répondre toujours « à droite de la gardienne », 55 %. En séance de tirs au but : 33 %, 41 % et 48 %.",
+               "Et l'échantillon compte : un outil qui trouve 17 penalties sur 20 (85 %) a un intervalle de confiance à 95 % de 64 à 95 %."],
+              ["Some tools claim to predict a penalty's direction. Before judging a score, you need to know what simple rules achieve. On the 355 women's in-match penalties on target: a random guess, 33%; guessing in proportion to where penalties usually go, 46%; always answering “the keeper's right”, 55%. In shootouts: 33%, 41% and 48%.",
+               "And sample size matters: a tool that gets 17 of 20 penalties right (85%) has a 95% confidence interval of 64% to 95%."],
+              [("etudes_penalties_barre.webp", "La barre à battre : part de penalties dont trois règles simples devinent la direction (graphique en anglais).", "The bar to beat: share of penalties whose direction three simple rules get right.")]),
         ],
         limites=("Petit échantillon. Pour un tir arrêté, StatsBomb note l'endroit où la gardienne touche le ballon, pas la zone visée, et rien sur son plongeon. Les séances viennent toutes de tournois, les penalties en match surtout de championnats.",
                  "Small sample. For a saved shot, StatsBomb records where the goalkeeper touches the ball, not the intended zone, and nothing about her dive. Shootouts all come from tournaments, open-play penalties mostly from leagues."),
@@ -259,6 +271,67 @@ PROJETS = [
         ],
         limites=("« Fiable » veut dire reproductible : une partie de cette stabilité vient du style de l'équipe, pas seulement de la joueuse. Les postes sont regroupés largement. Comparaison masculine sur une seule saison (2015/16).",
                  "“Reliable” means repeatable: part of that stability comes from the team's style, not only the player. Positions are grouped broadly. Men's comparison on a single season (2015/16)."),
+        liens=[("Code ↗", "Code ↗", GH + "/etudes-football-feminin")],
+    ),
+    # ------------------------------------------------------------------ étude courte : test du quart supérieur
+    dict(
+        id="quart-superieur", portes=["performance"], ordre={"performance": 8, "tout": 9},
+        annee="2026", stack=["Python", "pandas", "pytest", "StatsBomb Open Data"],
+        titre=("Les styles intenses sont-ils plus fréquents chez les joueuses ?",
+               "Are intense styles more common in women's football?"),
+        question=("Quelle part des joueuses atteint le niveau des 25 % meilleurs joueurs de Premier League, statistique par statistique ?",
+                  "What share of women players reach the level of the top 25% of Premier League players, statistic by statistic?"),
+        chiffres=[
+            (("39 %", "39%"), ("des joueuses de WSL au-dessus du quart supérieur masculin en pressions (65 % des attaquantes)",
+                               "of WSL players above the men's top quarter for pressures (65% of forwards)")),
+            (("4 %", "4%"), ("seulement pour les duels aériens, et 12 % pour les conduites progressives",
+                             "only for aerial duels, and 12% for progressive carries")),
+            (("20–28 %", "20–28%"), ("pour le témoin masculin (Liga), proche des 25 % attendus",
+                                     "for the men's control group (LaLiga), close to the expected 25%")),
+        ],
+        sections=[
+            S("Le test, emprunté à SCOUTED et SkillCorner", "The test, borrowed from SCOUTED and SkillCorner",
+              ["Le rapport « SCOUTED Pro: Women’s Football Edition » (SCOUTED × SkillCorner, décembre 2026) compare les ligues avec un test simple : on fixe le score que seuls les 25 % meilleurs joueurs de Premier League atteignent, poste par poste, puis on compte la part de joueuses au-dessus. Si le style était aussi fréquent, 25 % le dépasseraient.",
+               "Je l'ai refait avec des statistiques d'événements StatsBomb : joueuses-saisons de WSL et des autres championnats féminins (au moins 900 minutes), référence Premier League 2015/16, et la Liga 2015/16 comme témoin masculin pour vérifier que le test ne crée pas l'écart."],
+              ["The report “SCOUTED Pro: Women’s Football Edition” (SCOUTED × SkillCorner, December 2026) compares leagues with a simple test: set the score that only the top 25% of Premier League players reach, position by position, then count the share of women above it. If the style were as common, 25% would clear it.",
+               "I redid it with StatsBomb event statistics: WSL and other women's league player-seasons (at least 900 minutes), the 2015/16 Premier League as reference, and 2015/16 LaLiga as a men's control group to check the test does not create the gap."]),
+            S("Plus de pressing, moins de jeu aérien", "More pressing, less aerial play",
+              ["En WSL, 39 % des joueuses dépassent le seuil pour les pressions et 42 % pour les récupérations, contre 12 % pour les conduites progressives (4 % des milieux) et 4 % pour les duels aériens. Les autres championnats féminins donnent la même image (48 %, 48 %, 11 %, 4 %). Le témoin masculin reste entre 20 et 28 % sur ces quatre statistiques."],
+              ["In the WSL, 39% of players clear the bar for pressures and 42% for recoveries, against 12% for progressive carries (4% of midfielders) and 4% for aerial duels. The other women's leagues give the same picture (48%, 48%, 11%, 4%). The men's control group stays between 20% and 28% on these four statistics."],
+              [("etudes_quart_superieur.webp", "Part des joueuses au-dessus du quart supérieur de Premier League, avec le témoin Liga (graphique en anglais).", "Share of players above the Premier League top quarter, with the LaLiga control.")]),
+        ],
+        limites=("Saison masculine ancienne (2015/16), seule disponible en données ouvertes complètes. Une statistique par 90 dépend aussi du temps de possession : plus de pressions peut venir de plus de ballons à presser. Les événements ne mesurent pas l'intensité physique : ce test ne remplace pas celui de SkillCorner.",
+                 "Old men's season (2015/16), the only complete one in open data. A per-90 statistic also depends on possession time: more pressures can come from more balls to press. Events do not measure physical intensity: this test does not replace SkillCorner's."),
+        liens=[("Code ↗", "Code ↗", GH + "/etudes-football-feminin")],
+    ),
+    # ------------------------------------------------------------------ étude courte : phases de jeu en Liga F
+    dict(
+        id="phases-ligaf", portes=["performance"], ordre={"performance": 9, "tout": 10},
+        annee="2026", stack=["Python", "pandas", "pytest", "StatsBomb Open Data"],
+        titre=("Liga F : passer plus, est-ce gagner plus ?", "Liga F: does passing more mean winning more?"),
+        question=("Les équipes qui passent le plus par minute de possession prennent-elles plus de points, et est-ce vrai d'un match à l'autre ?",
+                  "Do the teams that pass most per minute of possession take more points, and does it hold from one match to the next?"),
+        chiffres=[
+            (("+0,56", "+0.56"), ("de corrélation entre passes par minute et points sur la saison, entre équipes (+0,77 dans le dernier tiers)",
+                                  "correlation between passes per minute and points over the season, between teams (+0.77 in the final third)")),
+            (("−0,14", "−0.14"), ("au sein d'une même équipe, d'un match à l'autre : passer plus ce jour-là ne rapporte pas plus",
+                                  "within the same team, from one match to the next: passing more that day does not earn more")),
+            (("51 %", "51%"), ("des 196 matchs décisifs gagnés par l'équipe qui passe le plus",
+                               "of the 196 decisive matches won by the team that passes more")),
+        ],
+        sections=[
+            S("Une analyse de LALIGA, refaite en Liga F", "A LALIGA analysis, redone in Liga F",
+              ["Roberto López del Campo (LALIGA, Football Innovation Hub) a montré que, sur LALIGA 2025/26, les équipes qui passent le plus par minute de possession prennent plus de points. J'ai refait l'exercice sur les 240 matchs de Liga F 2023/24, phase par phase : construction, progression, création, et contre-attaque selon deux définitions (l'étiquette StatsBomb, ou une possession qui atteint le dernier tiers en 15 secondes)."],
+              ["Roberto López del Campo (LALIGA, Football Innovation Hub) showed that, in LALIGA 2025/26, the teams that pass most per minute of possession take more points. I redid it on the 240 matches of Liga F 2023/24, phase by phase: build-up, progression, creation, and counter-attack under two definitions (the StatsBomb label, or a possession that reaches the final third within 15 seconds)."],
+              [("etudes_phases_ligaf.webp", "Rang de chaque équipe en passes par minute, phase par phase, classée aux points (graphique en anglais).", "Each team's rank in passes per minute, phase by phase, sorted by points.")]),
+            S("Entre équipes oui, d'un match à l'autre non", "Between teams yes, match to match no",
+              ["Entre équipes, le lien est net (+0,56, et +0,77 dans le dernier tiers). Mais au sein d'une équipe, les matchs où elle passe plus ne rapportent pas plus de points (−0,14), et dans un duel direct l'équipe qui passe le plus ne gagne que 51 % des matchs décisifs. Passer beaucoup est la marque des meilleures équipes, pas une recette match par match.",
+               "La définition de la contre-attaque pèse lourd : 0,3 % du temps de possession avec l'étiquette StatsBomb (6 matchs décisifs seulement), 14 % avec la règle des 15 secondes."],
+              ["Between teams, the link is clear (+0.56, and +0.77 in the final third). But within a team, matches where it passes more do not bring more points (−0.14), and head to head the team that passes more wins only 51% of decisive matches. Passing a lot is the mark of the best teams, not a match-by-match recipe.",
+               "The counter-attack definition weighs heavily: 0.3% of possession time with the StatsBomb label (only 6 decisive matches), 14% with the 15-second rule."]),
+        ],
+        limites=("Une saison et 16 équipes : la corrélation entre équipes repose sur 16 points. Le temps de possession est reconstruit à partir des événements. Corrélation, pas causalité : une équipe qui mène peut passer moins pour gérer.",
+                 "One season and 16 teams: the between-team correlation rests on 16 points. Possession time is rebuilt from events. Correlation, not causation: a team that leads may pass less to manage the game."),
         liens=[("Code ↗", "Code ↗", GH + "/etudes-football-feminin")],
     ),
     # ------------------------------------------------------------------ Lois du Jeu
@@ -350,7 +423,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ tennis de table
     dict(
-        id="tennis", portes=["performance"], ordre={"performance": 8, "tout": 9},
+        id="tennis", portes=["performance"], ordre={"performance": 10, "tout": 11},
         annee="2025", stack=["Dartfish", "Panneau de codage", "Mesure d'angles", "Excel"],
         stack_en=["Dartfish", "Coding panel", "Angle measurement", "Excel"],
         titre=("Rapport de match : finale de tennis de table codée point par point",
@@ -389,7 +462,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ tracking
     dict(
-        id="tracking", portes=["performance", "data-ia"], ordre={"performance": 9, "data-ia": 7, "tout": 10},
+        id="tracking", portes=["performance", "data-ia"], ordre={"performance": 11, "data-ia": 7, "tout": 12},
         annee="2026", stack=["Python", "pandas", "NumPy", "Plotly", "Streamlit"],
         titre=("Intensité physique et données de tracking", "Physical intensity from tracking data"),
         question=("Une vitesse mesurée est-elle physiquement possible avant d'être interprétée ?",
@@ -424,7 +497,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ ScoutPro
     dict(
-        id="scoutpro", portes=["performance"], ordre={"performance": 10, "tout": 11},
+        id="scoutpro", portes=["performance"], ordre={"performance": 12, "tout": 13},
         annee="2026", stack=["Python", "pandas", "statsbombpy", "Streamlit", "Plotly"],
         titre=("ScoutPro : profils de joueuses et joueurs pour le recrutement", "ScoutPro: player profiles for recruitment"),
         question=("Comment comparer deux profils sans comparer un latéral à un attaquant ?",
@@ -452,7 +525,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ xG et passes
     dict(
-        id="xg", portes=["performance", "data-ia"], ordre={"performance": 11, "data-ia": 9, "tout": 12},
+        id="xg", portes=["performance", "data-ia"], ordre={"performance": 13, "data-ia": 9, "tout": 14},
         annee="2026", stack=["Python", "pandas", "mplsoccer", "networkx", "Streamlit"],
         titre=("xG, profils de tir et réseaux de passes", "xG, shooting profiles and passing networks"),
         question=("Qui crée de vraies occasions, et par où passe le jeu ?",
@@ -485,7 +558,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ MPG
     dict(
-        id="mpg", portes=["data-ia"], ordre={"data-ia": 3, "tout": 13},
+        id="mpg", portes=["data-ia"], ordre={"data-ia": 3, "tout": 15},
         annee="2026", stack=["Python", "API", "PuLP", "Streamlit", "unittest"],
         titre=("MPG Optimizer : collecte automatisée et optimisation", "MPG Optimizer: automated collection and optimisation"),
         question=("Peut-on composer la meilleure équipe sous contrainte de budget à partir de données croisées ?",
@@ -511,7 +584,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ World Cup
     dict(
-        id="wc", portes=["data-ia"], ordre={"data-ia": 8, "tout": 14},
+        id="wc", portes=["data-ia"], ordre={"data-ia": 8, "tout": 16},
         annee="2026", stack=["Python", "NumPy", "pandas", "SciPy", "Streamlit"],
         titre=("World Cup 2026 Predictor : modèle de Poisson", "World Cup 2026 Predictor: Poisson model"),
         question=("Un modèle simple fait-il mieux que les cotes des bookmakers ?",

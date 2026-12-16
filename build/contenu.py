@@ -51,7 +51,7 @@ METHODE = [
 
 from projets import PROJETS, AUTRES  # noqa: E402
 
-TESTS = {"mpg-optimizer": 33, "etudes-football-feminin": 19, "vestiaire-metrics": 21, "pass-network": 18, "lois-du-jeu-ia": 17,
+TESTS = {"mpg-optimizer": 33, "etudes-football-feminin": 23, "vestiaire-metrics": 21, "pass-network": 18, "lois-du-jeu-ia": 17,
          "womens-football-opportunity": 12}
 
 NULS = [
@@ -101,6 +101,10 @@ PREUVES = [
      "fiabilite", "https://github.com/Julie-Landrevie/etudes-football-feminin/blob/main/resultats/etude1_fiabilite.csv", "etude1_fiabilite.csv"),
     ("2 026 min", ("Minutes pour que les contres deviennent une statistique fiable en WSL", "Minutes for blocks to become a reliable statistic in the WSL"),
      "fiabilite", "https://github.com/Julie-Landrevie/etudes-football-feminin/blob/main/resultats/etude1_fiabilite.csv", "etude1_fiabilite.csv"),
+    ("39 %", ("Joueuses de WSL au-dessus du quart supérieur de Premier League en pressions (25 % attendus)", "WSL players above the Premier League top quarter for pressures (25% expected)"),
+     "quart-superieur", "https://github.com/Julie-Landrevie/etudes-football-feminin/blob/main/resultats/etude4_quart_superieur.csv", "etude4_quart_superieur.csv"),
+    ("+0,56 / −0,14", ("Liga F : lien passes par minute – points entre équipes, puis au sein d'une équipe", "Liga F: passes per minute vs points between teams, then within a team"),
+     "phases-ligaf", "https://github.com/Julie-Landrevie/etudes-football-feminin/blob/main/resultats/etude5_resultats.csv", "etude5_resultats.csv"),
     ("×1,33", ("Pressions par minute d'une remplaçante, comparée à elle-même titulaire sur la même fenêtre de match", "Pressures per minute for a substitute, compared with herself as a starter over the same match window"),
      "opportunites", GH + "/womens-football-opportunity/blob/main/outputs/comparaison/tables/meme_fenetre.csv", "meme_fenetre.csv"),
     ("34 %", ("Joueuses qui changent d'au moins 20 points de percentile en pressions, du par 90 au par possession adverse", "Players moving by at least 20 percentile points in pressures, from per 90 to per opponent possession"),

@@ -16,9 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # nom de la page, adresse de destination, miniature, titre, description
 LIENS = [
     ("portfolio", SITE + "/", "00_portfolio", "Julie Landrevie — Data & performance football",
-     "Portfolio : 14 études en football (féminin en priorité), données et code ouverts, en français et en anglais."),
+     "Portfolio : 16 études en football (féminin en priorité), données et code ouverts, en français et en anglais."),
     ("portfolio-en", SITE + "/?lang=en", "00_portfolio", "Julie Landrevie — Football data & performance",
-     "Portfolio: 14 football studies (women's football first), open data and code, in English and French."),
+     "Portfolio: 16 football studies (women's football first), open data and code, in English and French."),
     ("charge", SITE + "/#charge", "01_suivi_charge", "Suivi de charge et de forme en football féminin d’élite",
      "50 joueuses, 2 saisons, 10 075 fichiers GPS : contrôle qualité, ACWR, alertes lisibles par un staff (données SoccerMon)."),
     ("tableau-de-bord", SITE + "/womens-football-load-monitoring/", "23_tableau_de_bord_charge",
