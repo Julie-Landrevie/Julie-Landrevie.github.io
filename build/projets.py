@@ -499,7 +499,7 @@ PROJETS = [
     dict(
         id="scoutpro", portes=["performance"], ordre={"performance": 12, "tout": 13},
         annee="2026", stack=["Python", "pandas", "statsbombpy", "Streamlit", "Plotly"],
-        titre=("ScoutPro : profils de joueuses et joueurs pour le recrutement", "ScoutPro: player profiles for recruitment"),
+        titre=("ScoutPro : profils de joueurs pour le recrutement", "ScoutPro: player profiles for recruitment"),
         question=("Comment comparer deux profils sans comparer un latéral à un attaquant ?",
                   "How do you compare two profiles without comparing a full-back to a striker?"),
         chiffres=[("6 343", ("joueurs enrichis avec les données StatsBomb (compétitions masculines)", "players enriched with StatsBomb data (men’s competitions)")),
