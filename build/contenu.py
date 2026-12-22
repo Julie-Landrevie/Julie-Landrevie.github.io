@@ -51,8 +51,8 @@ METHODE = [
 
 from projets import PROJETS, AUTRES  # noqa: E402
 
-TESTS = {"mpg-optimizer": 33, "etudes-football-feminin": 23, "vestiaire-metrics": 21, "pass-network": 18, "lois-du-jeu-ia": 17,
-         "womens-football-opportunity": 12, "scoutpro-football": 10}
+TESTS = {"mpg-optimizer": 33, "etudes-football-feminin": 25, "vestiaire-metrics": 21, "pass-network": 18, "lois-du-jeu-ia": 17,
+         "womens-football-opportunity": 17, "scoutpro-football": 10}
 
 NULS = [
     (("Le wellness n'anticipe pas les blessures déclarées", "Wellness does not anticipate reported injuries"),
@@ -80,6 +80,9 @@ NULS = [
     (("L'ajustement aux adversaires ne change rien", "Adjusting for opponents changes nothing"),
      ("Au plus 2 joueuses bougent de 20 points de percentile, même en Serie A, au calendrier déséquilibré. Je ne le mets pas en avant.",
       "At most 2 players move by 20 percentile points, even in Serie A with its unbalanced schedule. I do not promote it."), "opportunites"),
+    (("Passer plus que d'habitude ne rapporte pas plus de points", "Passing more than usual does not earn more points"),
+     ("Au sein d'une équipe, −0,10 [−0,14 ; −0,05] sur cinq championnats féminins ; l'équipe qui passe le plus gagne 49 % des matchs décisifs.",
+      "Within a team, −0.10 [−0.14; −0.05] across five women's leagues; the team that passes more wins 49% of decisive matches."), "cinq-championnats"),
 ]
 
 PREUVES = [
@@ -103,8 +106,12 @@ PREUVES = [
      "fiabilite", "https://github.com/Julie-Landrevie/etudes-football-feminin/blob/main/resultats/etude1_fiabilite.csv", "etude1_fiabilite.csv"),
     ("39 %", ("Joueuses de WSL au-dessus du quart supérieur de Premier League en pressions (25 % attendus)", "WSL players above the Premier League top quarter for pressures (25% expected)"),
      "quart-superieur", "https://github.com/Julie-Landrevie/etudes-football-feminin/blob/main/resultats/etude4_quart_superieur.csv", "etude4_quart_superieur.csv"),
-    ("+0,56 / −0,14", ("Liga F : lien passes par minute – points entre équipes, puis au sein d'une équipe", "Liga F: passes per minute vs points between teams, then within a team"),
+    ("−0,14", ("Liga F : lien passes par minute – points au sein d'une équipe, d'un match à l'autre", "Liga F: passes per minute vs points within a team, match to match"),
      "phases-ligaf", "https://github.com/Julie-Landrevie/etudes-football-feminin/blob/main/resultats/etude5_resultats.csv", "etude5_resultats.csv"),
+    ("0 – 15 %", ("Part des écarts de style entre équipes expliquée par leur championnat (huit dimensions)", "Share of style differences between teams explained by their league (eight dimensions)"),
+     "cinq-championnats", "https://github.com/Julie-Landrevie/etudes-football-feminin/blob/main/resultats/etude6_style.csv", "etude6_style.csv"),
+    ("+0,37", ("Lien entre classement en pressions et possession de l'équipe, même après correction par zone", "Link between pressures ranking and team possession, even after zone correction"),
+     "opportunites", GH + "/womens-football-opportunity/blob/main/outputs/comparaison/tables/zone_dependance_possession.csv", "zone_dependance_possession.csv"),
     ("×1,33", ("Pressions par minute d'une remplaçante, comparée à elle-même titulaire sur la même fenêtre de match", "Pressures per minute for a substitute, compared with herself as a starter over the same match window"),
      "opportunites", GH + "/womens-football-opportunity/blob/main/outputs/comparaison/tables/meme_fenetre.csv", "meme_fenetre.csv"),
     ("34 %", ("Joueuses qui changent d'au moins 20 points de percentile en pressions, du par 90 au par possession adverse", "Players moving by at least 20 percentile points in pressures, from per 90 to per opponent possession"),

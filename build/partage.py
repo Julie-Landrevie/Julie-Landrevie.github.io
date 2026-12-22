@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # nom de la page, adresse de destination, miniature, titre, description
 LIENS = [
     ("portfolio", SITE + "/", "00_portfolio", "Julie Landrevie — Data & performance football",
-     "Portfolio : 16 études en football (féminin en priorité), données et code ouverts, en français et en anglais."),
+     "Portfolio : 17 études en football (féminin en priorité), données et code ouverts, en français et en anglais."),
     ("portfolio-en", SITE + "/?lang=en", "00_portfolio", "Julie Landrevie — Football data & performance",
      "Portfolio: 16 football studies (women's football first), open data and code, in English and French."),
     ("charge", SITE + "/#charge", "01_suivi_charge", "Suivi de charge et de forme en football féminin d’élite",
@@ -40,7 +40,9 @@ LIENS = [
     ("quart-superieur", SITE + "/#quart-superieur", "24_quart_superieur", "Les styles intenses sont-ils plus fréquents chez les joueuses ?",
      "39 % des joueuses de WSL au-dessus du quart supérieur de Premier League en pressions (test SCOUTED × SkillCorner refait sur données StatsBomb)."),
     ("phases-ligaf", SITE + "/#phases-ligaf", "25_phases_ligaf", "Liga F : passer plus, est-ce gagner plus ?",
-     "+0,56 entre équipes sur la saison, −0,14 d’un match à l’autre pour une même équipe (données StatsBomb)."),
+     "Au sein d’une équipe, passer plus que d’habitude ne rapporte pas plus de points (−0,14) ; entre équipes, une piste à confirmer (données StatsBomb)."),
+    ("cinq-championnats", SITE + "/#cinq-championnats", "27_cinq_championnats", "Cinq championnats féminins : style de la ligue ou de l’équipe ?",
+     "Le championnat explique 0 à 15 % des écarts de style entre équipes : WSL, Frauen-Bundesliga, Liga F, Serie A, NWSL (données StatsBomb)."),
     ("lois", SITE + "/#lois", "07_lois_du_jeu_ia", "Assistant IA sur les Lois du Jeu : RAG et évaluation",
      "Réponses fausses : 22 % sans le livret officiel de l’IFAB, 0 avec."),
     ("video", SITE + "/#video", "08_analyse_video", "Analyse vidéo football : Once Sport et Dartfish",
@@ -76,7 +78,7 @@ LIENS = [
     ("app-world-cup", "https://worldcup-2026-predictor.streamlit.app", "14_world_cup", "Application — World Cup 2026 Predictor",
      "Probabilités de victoire, buteurs et tableau final simulés (modèle de Poisson)."),
     ("github", "https://github.com/Julie-Landrevie", "20_github", "Julie Landrevie — le code de mes projets sur GitHub",
-     "Python et R sur données ouvertes, plus de 120 tests."),
+     "Python et R sur données ouvertes, plus de 140 tests."),
     ("notion", "https://notion.so/julie-landrevie", "21_notion", "Julie Landrevie — portfolio détaillé (Notion)",
      "Chaque projet en détail : le besoin, les données, la méthode, les limites."),
 ]
