@@ -51,7 +51,7 @@ METHODE = [
 
 from projets import PROJETS, AUTRES  # noqa: E402
 
-TESTS = {"mpg-optimizer": 33, "etudes-football-feminin": 25, "vestiaire-metrics": 21, "pass-network": 18, "lois-du-jeu-ia": 17,
+TESTS = {"mpg-optimizer": 33, "etudes-football-feminin": 32, "vestiaire-metrics": 21, "pass-network": 18, "lois-du-jeu-ia": 17,
          "womens-football-opportunity": 17, "scoutpro-football": 10}
 
 NULS = [
@@ -83,6 +83,9 @@ NULS = [
     (("Passer plus que d'habitude ne rapporte pas plus de points", "Passing more than usual does not earn more points"),
      ("Au sein d'une équipe, −0,10 [−0,14 ; −0,05] sur cinq championnats féminins ; l'équipe qui passe le plus gagne 49 % des matchs décisifs.",
       "Within a team, −0.10 [−0.14; −0.05] across five women's leagues; the team that passes more wins 49% of decisive matches."), "cinq-championnats"),
+    (("Grand stade : pas d'effet visible sur le terrain", "Big stadium: no visible effect on the pitch"),
+     ("−0,04 but d'écart par match [−0,41 ; +0,33] pour les équipes de WSL, une fois la force des équipes prise en compte. L'intervalle est trop large pour conclure à l'absence d'effet.",
+      "−0.04 goal difference per match [−0.41; +0.33] for WSL teams, once team strength is taken into account. The interval is too wide to conclude there is no effect."), "grand-stade"),
 ]
 
 PREUVES = [
@@ -110,6 +113,8 @@ PREUVES = [
      "phases-ligaf", "https://github.com/Julie-Landrevie/etudes-football-feminin/blob/main/resultats/etude5_resultats.csv", "etude5_resultats.csv"),
     ("0 – 15 %", ("Part des écarts de style entre équipes expliquée par leur championnat (huit dimensions)", "Share of style differences between teams explained by their league (eight dimensions)"),
      "cinq-championnats", "https://github.com/Julie-Landrevie/etudes-football-feminin/blob/main/resultats/etude6_style.csv", "etude6_style.csv"),
+    ("×4,7", ("Affluence d'un match de WSL dans le stade de l'équipe masculine, à équipe et adversaire comparables", "Crowd at a WSL match in the men's stadium, for the same team and opponent"),
+     "grand-stade", "https://github.com/Julie-Landrevie/etudes-football-feminin/blob/main/resultats/etude7_resultats.csv", "etude7_resultats.csv"),
     ("+0,37", ("Lien entre classement en pressions et possession de l'équipe, même après correction par zone", "Link between pressures ranking and team possession, even after zone correction"),
      "opportunites", GH + "/womens-football-opportunity/blob/main/outputs/comparaison/tables/zone_dependance_possession.csv", "zone_dependance_possession.csv"),
     ("×1,33", ("Pressions par minute d'une remplaçante, comparée à elle-même titulaire sur la même fenêtre de match", "Pressures per minute for a substitute, compared with herself as a starter over the same match window"),

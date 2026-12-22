@@ -43,6 +43,8 @@ LIENS = [
      "Au sein d’une équipe, passer plus que d’habitude ne rapporte pas plus de points (−0,14) ; entre équipes, une piste à confirmer (données StatsBomb)."),
     ("cinq-championnats", SITE + "/#cinq-championnats", "27_cinq_championnats", "Cinq championnats féminins : style de la ligue ou de l’équipe ?",
      "Le championnat explique 0 à 15 % des écarts de style entre équipes : WSL, Frauen-Bundesliga, Liga F, Serie A, NWSL (données StatsBomb)."),
+    ("grand-stade", SITE + "/#grand-stade", "28_grand_stade", "Le grand stade, bonne affaire pour les équipes féminines ?",
+     "Près de cinq fois plus de public en WSL, sans changement visible sur le terrain (données Wikipédia)."),
     ("lois", SITE + "/#lois", "07_lois_du_jeu_ia", "Assistant IA sur les Lois du Jeu : RAG et évaluation",
      "Réponses fausses : 22 % sans le livret officiel de l’IFAB, 0 avec."),
     ("video", SITE + "/#video", "08_analyse_video", "Analyse vidéo football : Once Sport et Dartfish",

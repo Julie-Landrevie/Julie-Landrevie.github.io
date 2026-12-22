@@ -376,6 +376,39 @@ PROJETS = [
                  "One season per league. Out of 40 comparisons, one or two letters may be due to chance, and an empty cell means “no clear difference”, not “identical”. Event data: no speed, intensity or off-ball runs."),
         liens=[("Code ↗", "Code ↗", GH + "/etudes-football-feminin")],
     ),
+    # ------------------------------------------------------------------ étude courte : grand stade
+    dict(
+        id="grand-stade", portes=["performance"], ordre={"performance": 11, "tout": 12},
+        annee="2026", stack=["Python", "pandas", "numpy", "pytest", "Wikipedia"],
+        titre=("Le grand stade, bonne affaire pour les équipes féminines ?",
+               "Is the big stadium a good deal for women's teams?"),
+        question=("Quand un club de Women's Super League joue dans le stade de l'équipe masculine, combien de public gagne-t-il, et l'équipe y garde-t-elle son avantage ?",
+                  "When a Women's Super League club plays in the men's stadium, how much crowd does it gain, and does the team keep its home advantage?"),
+        chiffres=[
+            ("×4,7", ("de public dans le grand stade, à équipe et adversaire comparables (IC 95 % ×3,9 à ×5,7)",
+                      "the crowd in the big stadium, for the same team and opponent (95% CI ×3.9 to ×5.7)")),
+            (("−0,04", "−0.04"), ("but d'écart par match dans le grand stade (IC 95 % −0,41 à +0,33) : pas de changement visible",
+                                  "goal difference per match in the big stadium (95% CI −0.41 to +0.33): no visible change")),
+            ("128", ("matchs dans le grand stade, 14 clubs, sept saisons de WSL",
+                     "matches in the big stadium, 14 clubs, seven WSL seasons")),
+        ],
+        sections=[
+            S("Dans les tribunes", "In the stands",
+              ["J'ai relevé le stade, l'affluence et le score des matchs de WSL de 2018/19 à 2025/26, sans la saison à huis clos. Seuls comptent les clubs qui ont joué dans les deux types de stade la même saison : chaque équipe est comparée à elle-même, à adversaire et jour de semaine comparables.",
+               "Le grand stade va avec près de cinq fois plus de public, mais les écarts entre clubs sont énormes : 42 319 spectateurs en médiane pour Arsenal, 2 261 pour Leicester."],
+              ["I collected the stadium, attendance and score of WSL matches from 2018/19 to 2025/26, leaving out the closed-door season. Only clubs that played in both kinds of stadium in the same season count: each team is compared with itself, for a similar opponent and day of the week.",
+               "The big stadium goes with nearly five times the crowd, but clubs differ hugely: a median of 42,319 for Arsenal, 2,261 for Leicester."],
+              [("etudes_grand_stade.webp", "Affluence médiane par club, stade habituel et grand stade (graphique en anglais).", "Median crowd by club, usual ground and men's main stadium.")]),
+            S("Sur le terrain, un piège", "On the pitch, a trap",
+              ["En brut, l'équipe semble perdre son avantage : +0,49 but d'écart par match au stade habituel, −0,02 dans le grand stade. Mais les clubs y placent leurs grosses affiches : les six clubs les plus suivis sont 64 % des adversaires, contre 43 % ailleurs. Une fois la force des équipes prise en compte, l'écart disparaît (−0,04).",
+               "Cela ne prouve pas que le stade ne change rien : l'intervalle reste plus large que l'avantage du terrain lui-même (+0,13 but)."],
+              ["In the raw numbers, the team seems to lose its edge: +0.49 goal difference per match at the usual ground, −0.02 in the big stadium. But clubs move their biggest fixtures there: the six most followed clubs are 64% of opponents, against 43% elsewhere. Once team strength is taken into account, the gap disappears (−0.04).",
+               "This does not prove the stadium changes nothing: the interval is still wider than home advantage itself (+0.13 goals)."]),
+        ],
+        limites=("Les clubs choisissent leurs affiches : promotion, prix des billets et enjeu ne sont pas corrigés. L'affluence annoncée peut compter des billets vendus plutôt que des personnes présentes. Recettes et coûts ne sont pas mesurés : l'étude ne dit pas si l'opération est rentable. Données : Wikipédia (CC BY-SA 4.0), scores contrôlés avec StatsBomb Open Data.",
+                 "Clubs choose their fixtures: promotion, ticket prices and stakes are not corrected for. Announced attendance may count tickets sold rather than people present. Revenue and costs are not measured: the study does not say whether it pays off. Data: Wikipedia (CC BY-SA 4.0), scores checked against StatsBomb Open Data."),
+        liens=[("Code ↗", "Code ↗", GH + "/etudes-football-feminin")],
+    ),
     # ------------------------------------------------------------------ Lois du Jeu
     dict(
         id="lois", portes=["data-ia"], ordre={"data-ia": 1, "tout": 3},
@@ -465,7 +498,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ tennis de table
     dict(
-        id="tennis", portes=["performance"], ordre={"performance": 11, "tout": 12},
+        id="tennis", portes=["performance"], ordre={"performance": 12, "tout": 13},
         annee="2025", stack=["Dartfish", "Panneau de codage", "Mesure d'angles", "Excel"],
         stack_en=["Dartfish", "Coding panel", "Angle measurement", "Excel"],
         titre=("Rapport de match : finale de tennis de table codée point par point",
@@ -504,7 +537,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ tracking
     dict(
-        id="tracking", portes=["performance", "data-ia"], ordre={"performance": 12, "data-ia": 7, "tout": 13},
+        id="tracking", portes=["performance", "data-ia"], ordre={"performance": 13, "data-ia": 7, "tout": 14},
         annee="2026", stack=["Python", "pandas", "NumPy", "Plotly", "Streamlit"],
         titre=("Intensité physique et données de tracking", "Physical intensity from tracking data"),
         question=("Une vitesse mesurée est-elle physiquement possible avant d'être interprétée ?",
@@ -539,7 +572,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ ScoutPro
     dict(
-        id="scoutpro", portes=["performance"], ordre={"performance": 13, "tout": 14},
+        id="scoutpro", portes=["performance"], ordre={"performance": 14, "tout": 15},
         apercu="scout_caicedo_1.webp",
         annee="2026", stack=["Python", "pandas", "Streamlit", "Plotly", "pytest", "StatsBomb Open Data"],
         titre=("ScoutPro : profils de joueuses et de joueurs pour le recrutement",
@@ -577,7 +610,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ xG et passes
     dict(
-        id="xg", portes=["performance", "data-ia"], ordre={"performance": 14, "data-ia": 9, "tout": 15},
+        id="xg", portes=["performance", "data-ia"], ordre={"performance": 15, "data-ia": 9, "tout": 16},
         annee="2026", stack=["Python", "pandas", "mplsoccer", "networkx", "Streamlit"],
         titre=("xG, profils de tir et réseaux de passes", "xG, shooting profiles and passing networks"),
         question=("Qui crée de vraies occasions, et par où passe le jeu ?",
@@ -610,7 +643,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ MPG
     dict(
-        id="mpg", portes=["data-ia"], ordre={"data-ia": 3, "tout": 16},
+        id="mpg", portes=["data-ia"], ordre={"data-ia": 3, "tout": 17},
         annee="2026", stack=["Python", "API", "PuLP", "Streamlit", "unittest"],
         titre=("MPG Optimizer : collecte automatisée et optimisation", "MPG Optimizer: automated collection and optimisation"),
         question=("Peut-on composer la meilleure équipe sous contrainte de budget à partir de données croisées ?",
@@ -636,7 +669,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ World Cup
     dict(
-        id="wc", portes=["data-ia"], ordre={"data-ia": 8, "tout": 17},
+        id="wc", portes=["data-ia"], ordre={"data-ia": 8, "tout": 18},
         annee="2026", stack=["Python", "NumPy", "pandas", "SciPy", "Streamlit"],
         titre=("World Cup 2026 Predictor : modèle de Poisson", "World Cup 2026 Predictor: Poisson model"),
         question=("Un modèle simple fait-il mieux que les cotes des bookmakers ?",
