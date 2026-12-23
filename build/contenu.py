@@ -52,7 +52,7 @@ METHODE = [
 from projets import PROJETS, AUTRES  # noqa: E402
 
 TESTS = {"mpg-optimizer": 33, "etudes-football-feminin": 32, "vestiaire-metrics": 21, "pass-network": 18, "lois-du-jeu-ia": 17,
-         "womens-football-opportunity": 17, "scoutpro-football": 10}
+         "womens-football-opportunity": 17, "scoutpro-football": 10, "womens-league-simulator": 25}
 
 NULS = [
     (("Le wellness n'anticipe pas les blessures déclarées", "Wellness does not anticipate reported injuries"),
@@ -86,6 +86,9 @@ NULS = [
     (("Grand stade : pas d'effet visible sur le terrain", "Big stadium: no visible effect on the pitch"),
      ("−0,04 but d'écart par match [−0,41 ; +0,33] pour les équipes de WSL, une fois la force des équipes prise en compte. L'intervalle est trop large pour conclure à l'absence d'effet.",
       "−0.04 goal difference per match [−0.41; +0.33] for WSL teams, once team strength is taken into account. The interval is too wide to conclude there is no effect."), "grand-stade"),
+    (("Elo ou Poisson : à égalité pour prévoir une saison", "Elo or Poisson: level at predicting a season"),
+     ("Écart de −0,003 [−0,008 ; +0,002] sur 16 saisons de championnats féminins. Je garde Poisson pour une raison pratique, pas parce qu'il prévoit mieux.",
+      "A −0.003 gap [−0.008; +0.002] over 16 women's league seasons. I keep Poisson for a practical reason, not because it predicts better."), "simulateur"),
 ]
 
 PREUVES = [

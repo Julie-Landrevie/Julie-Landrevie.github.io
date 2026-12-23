@@ -121,9 +121,44 @@ PROJETS = [
                  "SoccerMon does not separate matches from training: match days are estimated (137 days where at least 8 players exceed 7 km). The thresholds are SkillCorner's; the computations on SoccerMon are mine. Personal, non-commercial project."),
         liens=[("Code et résultats ↗", "Code and results ↗", GH + "/vestiaire-metrics")],
     ),
+    # ------------------------------------------------------------------ simulateur de fin de saison
+    dict(
+        id="simulateur", portes=["performance", "data-ia"], ordre={"performance": 4, "data-ia": 5, "tout": 5},
+        apercu="simulateur_courses.webp",
+        annee="2026", stack=["Python", "pandas", "Poisson", "Monte Carlo", "Streamlit", "GitHub Actions", "pytest"],
+        titre=("Simulateur de fin de saison : quatre championnats féminins", "Season simulator: four women's leagues"),
+        question=("À mi-saison, qui joue encore quoi en France, en Angleterre, en Espagne et en Allemagne ?",
+                  "Halfway through the season, who is still playing for what in France, England, Spain and Germany?"),
+        chiffres=[
+            (("20 000", "20,000"), ("fins de saison simulées par championnat, deux fois par semaine", "season endings simulated per league, twice a week")),
+            (("65 → 67 %", "65 → 67%"), ("quand le modèle annonce 65 % de chances à l'équipe qui reçoit, elle gagne 67 fois sur 100",
+                                        "when the model gives the home team a 65% chance, it wins 67 times out of 100")),
+            ("4", ("règlements codés : départages, Europe, relégations, et play-offs français jusqu'à la finale",
+                   "rulebooks coded: tie-breakers, Europe, relegation, and the French play-offs up to the final")),
+        ],
+        sections=[
+            S("Partir de la course la plus serrée", "Start from the tightest race",
+              ["Un tableau de pourcentages ne se lit pas. L'application répond d'abord aux questions du lecteur : qui gagne, qui va en Ligue des champions, qui descend. L'idée vient du simulateur de Victoria Friss de Kereki, consacré aux championnats masculins.",
+               "Dans ces championnats féminins, le titre a souvent une favorite nette (de 84 à 99 % au 22 décembre 2026). L'application met donc en tête la course la plus serrée, comme le maintien en France ou la 3e place en Angleterre."],
+              ["A wall of percentages is hard to read. The app first answers the reader's questions: who wins, who plays in the Champions League, who goes down. The idea comes from Victoria Friss de Kereki's simulator, built for men's leagues.",
+               "In these women's leagues the title often has a clear favourite (84 to 99% on 22 December 2026). So the app puts the tightest race first, such as survival in France or third place in England."],
+              [("simulateur_courses.webp", "La course la plus serrée de chaque championnat au 22 décembre 2026 (graphique en anglais).", "The tightest race in each league on 22 December 2026.")]),
+            S("Elo ou Poisson ? Égalité", "Elo or Poisson? A tie",
+              ["J'ai comparé deux façons de mesurer la force des équipes, réglées sur 2017/18 à 2021/22 et testées sur quatre saisons jamais utilisées pour les réglages. Elles se valent (écart −0,003, IC 95 % −0,008 à +0,002) et font bien mieux que la moyenne du championnat. Poisson est retenu parce qu'il donne des scores, nécessaires pour départager à la différence de buts."],
+              ["I compared two ways to measure team strength, tuned on 2017/18 to 2021/22 and tested on four seasons never used for tuning. They are level (gap −0.003, 95% CI −0.008 to +0.002) and far better than the league average. Poisson is used because it gives scores, needed for goal-difference tie-breaks."],
+              [("simulateur_calibration.webp", "Chances annoncées et victoires observées, saisons 2022/23 à 2025/26 (graphique en anglais).", "Announced chances and observed wins, seasons 2022/23 to 2025/26.")]),
+            S("Une mise à jour qui se méfie de ses données", "An update that distrusts its data",
+              ["Deux fois par semaine, un programme relit les résultats sur Wikipédia, contrôle la page (nombre de clubs, scores invraisemblables, matchs disparus) et garde les données précédentes en cas de doute. Il lit aussi les retraits de points, comme les 3 points de Crystal Palace, invisibles dans les scores."],
+              ["Twice a week, a program reads the results on Wikipedia again, checks the page (number of clubs, implausible scores, missing matches) and keeps the previous data if in doubt. It also reads points deductions, such as Crystal Palace's 3 points, which scores do not show."]),
+        ],
+        limites=("Seulement des scores : ni blessures, ni mercato, ni calendrier européen. Le test cache des matchs au hasard, pas dans l'ordre du calendrier, car les pages sources n'ont pas de dates. Le barrage anglais n'est pas simulé. Résultats : Wikipédia (CC BY-SA 4.0).",
+                 "Scores only: no injuries, transfers or European schedule. The test hides matches at random, not in calendar order, because the source pages carry no dates. England's play-off is not simulated. Results: Wikipedia (CC BY-SA 4.0)."),
+        liens=[("Application ↗", "App ↗", "https://womens-league-simulator.streamlit.app"),
+               ("Code ↗", "Code ↗", GH + "/womens-league-simulator")],
+    ),
     # ------------------------------------------------------------------ opportunités (StatsBomb, 4 championnats)
     dict(
-        id="opportunites", portes=["performance", "data-ia"], ordre={"performance": 4, "data-ia": 5, "tout": 5},
+        id="opportunites", portes=["performance", "data-ia"], ordre={"performance": 5, "data-ia": 6, "tout": 6},
         apercu="etudes_opportunites_entree.webp",
         annee="2026", stack=["Python", "pandas", "bootstrap", "Streamlit", "Altair", "pytest", "StatsBomb Open Data"],
         titre=("Comparer les joueuses à opportunités égales", "Comparing players on equal opportunities"),
@@ -173,7 +208,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ étude courte : phases arrêtées
     dict(
-        id="phases-arretees", portes=["performance"], ordre={"performance": 5, "tout": 6},
+        id="phases-arretees", portes=["performance"], ordre={"performance": 6, "tout": 7},
         annee="2026", stack=["Python", "pandas", "Bootstrap", "pytest", "StatsBomb Open Data"],
         titre=("Phases arrêtées : autant chez les femmes que chez les hommes",
                "Set pieces: as much for women as for men"),
@@ -207,7 +242,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ étude courte : penalties
     dict(
-        id="penalties", portes=["performance"], ordre={"performance": 6, "tout": 7},
+        id="penalties", portes=["performance"], ordre={"performance": 7, "tout": 8},
         annee="2026", stack=["Python", "pandas", "Intervalles de Wilson", "pytest", "StatsBomb Open Data"],
         stack_en=["Python", "pandas", "Wilson intervals", "pytest", "StatsBomb Open Data"],
         titre=("Penalties : où tirent les joueuses", "Penalties: where women shoot"),
@@ -247,7 +282,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ étude courte : fiabilité des statistiques
     dict(
-        id="fiabilite", portes=["performance", "data-ia"], ordre={"performance": 7, "data-ia": 6, "tout": 8},
+        id="fiabilite", portes=["performance", "data-ia"], ordre={"performance": 8, "data-ia": 7, "tout": 9},
         annee="2026", stack=["Python", "pandas", "Spearman-Brown", "pytest", "StatsBomb Open Data"],
         titre=("Combien de minutes avant qu'une statistique soit fiable ?",
                "How many minutes before a statistic is reliable?"),
@@ -281,7 +316,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ étude courte : test du quart supérieur
     dict(
-        id="quart-superieur", portes=["performance"], ordre={"performance": 8, "tout": 9},
+        id="quart-superieur", portes=["performance"], ordre={"performance": 9, "tout": 10},
         annee="2026", stack=["Python", "pandas", "pytest", "StatsBomb Open Data"],
         titre=("Les styles intenses sont-ils plus fréquents chez les joueuses ?",
                "Are intense styles more common in women's football?"),
@@ -312,7 +347,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ étude courte : phases de jeu en Liga F
     dict(
-        id="phases-ligaf", portes=["performance"], ordre={"performance": 9, "tout": 10},
+        id="phases-ligaf", portes=["performance"], ordre={"performance": 10, "tout": 11},
         annee="2026", stack=["Python", "pandas", "pytest", "StatsBomb Open Data"],
         titre=("Liga F : passer plus, est-ce gagner plus ?", "Liga F: does passing more mean winning more?"),
         question=("Les équipes qui passent le plus par minute de possession prennent-elles plus de points, et est-ce vrai d'un match à l'autre ?",
@@ -344,7 +379,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ étude courte : cinq championnats
     dict(
-        id="cinq-championnats", portes=["performance"], ordre={"performance": 10, "tout": 11},
+        id="cinq-championnats", portes=["performance"], ordre={"performance": 11, "tout": 12},
         annee="2026", stack=["Python", "pandas", "bootstrap", "pytest", "StatsBomb Open Data"],
         titre=("Cinq championnats féminins : le style est-il celui de la ligue ou de l'équipe ?",
                "Five women's leagues: does style belong to the league or the team?"),
@@ -378,7 +413,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ étude courte : grand stade
     dict(
-        id="grand-stade", portes=["performance"], ordre={"performance": 11, "tout": 12},
+        id="grand-stade", portes=["performance"], ordre={"performance": 12, "tout": 13},
         annee="2026", stack=["Python", "pandas", "numpy", "pytest", "Wikipedia"],
         titre=("Le grand stade, bonne affaire pour les équipes féminines ?",
                "Is the big stadium a good deal for women's teams?"),
@@ -498,7 +533,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ tennis de table
     dict(
-        id="tennis", portes=["performance"], ordre={"performance": 12, "tout": 13},
+        id="tennis", portes=["performance"], ordre={"performance": 13, "tout": 14},
         annee="2025", stack=["Dartfish", "Panneau de codage", "Mesure d'angles", "Excel"],
         stack_en=["Dartfish", "Coding panel", "Angle measurement", "Excel"],
         titre=("Rapport de match : finale de tennis de table codée point par point",
@@ -537,7 +572,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ tracking
     dict(
-        id="tracking", portes=["performance", "data-ia"], ordre={"performance": 13, "data-ia": 7, "tout": 14},
+        id="tracking", portes=["performance", "data-ia"], ordre={"performance": 14, "data-ia": 8, "tout": 15},
         annee="2026", stack=["Python", "pandas", "NumPy", "Plotly", "Streamlit"],
         titre=("Intensité physique et données de tracking", "Physical intensity from tracking data"),
         question=("Une vitesse mesurée est-elle physiquement possible avant d'être interprétée ?",
@@ -572,7 +607,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ ScoutPro
     dict(
-        id="scoutpro", portes=["performance"], ordre={"performance": 14, "tout": 15},
+        id="scoutpro", portes=["performance"], ordre={"performance": 15, "tout": 16},
         apercu="scout_caicedo_1.webp",
         annee="2026", stack=["Python", "pandas", "Streamlit", "Plotly", "pytest", "StatsBomb Open Data"],
         titre=("ScoutPro : profils de joueuses et de joueurs pour le recrutement",
@@ -610,7 +645,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ xG et passes
     dict(
-        id="xg", portes=["performance", "data-ia"], ordre={"performance": 15, "data-ia": 9, "tout": 16},
+        id="xg", portes=["performance", "data-ia"], ordre={"performance": 16, "data-ia": 10, "tout": 17},
         annee="2026", stack=["Python", "pandas", "mplsoccer", "networkx", "Streamlit"],
         titre=("xG, profils de tir et réseaux de passes", "xG, shooting profiles and passing networks"),
         question=("Qui crée de vraies occasions, et par où passe le jeu ?",
@@ -643,7 +678,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ MPG
     dict(
-        id="mpg", portes=["data-ia"], ordre={"data-ia": 3, "tout": 17},
+        id="mpg", portes=["data-ia"], ordre={"data-ia": 3, "tout": 18},
         annee="2026", stack=["Python", "API", "PuLP", "Streamlit", "unittest"],
         titre=("MPG Optimizer : collecte automatisée et optimisation", "MPG Optimizer: automated collection and optimisation"),
         question=("Peut-on composer la meilleure équipe sous contrainte de budget à partir de données croisées ?",
@@ -669,7 +704,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ World Cup
     dict(
-        id="wc", portes=["data-ia"], ordre={"data-ia": 8, "tout": 18},
+        id="wc", portes=["data-ia"], ordre={"data-ia": 9, "tout": 19},
         annee="2026", stack=["Python", "NumPy", "pandas", "SciPy", "Streamlit"],
         titre=("World Cup 2026 Predictor : modèle de Poisson", "World Cup 2026 Predictor: Poisson model"),
         question=("Un modèle simple fait-il mieux que les cotes des bookmakers ?",
