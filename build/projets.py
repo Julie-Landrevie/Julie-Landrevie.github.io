@@ -238,7 +238,7 @@ PROJETS = [
         ],
         limites=("La comparaison masculine porte sur 2015/16, les compétitions féminines sur 2018-2025 : le football a pu changer entre-temps. Une possession lancée par un corner peut durer longtemps, d'où l'écart entre les définitions. Peu de matchs par tournoi.",
                  "The men's comparison covers 2015/16, the women's competitions 2018–2025: football may have changed in between. A possession started by a corner can last a long time, hence the gap between definitions. Few matches per tournament."),
-        liens=[("Code ↗", "Code ↗", GH + "/etudes-football-feminin")],
+        liens=[("Code ↗", "Code ↗", GH + "/womens-football-studies")],
     ),
     # ------------------------------------------------------------------ étude courte : penalties
     dict(
@@ -278,7 +278,7 @@ PROJETS = [
         ],
         limites=("Petit échantillon. Pour un tir arrêté, StatsBomb note l'endroit où la gardienne touche le ballon, pas la zone visée, et rien sur son plongeon. Les séances viennent toutes de tournois, les penalties en match surtout de championnats.",
                  "Small sample. For a saved shot, StatsBomb records where the goalkeeper touches the ball, not the intended zone, and nothing about her dive. Shootouts all come from tournaments, open-play penalties mostly from leagues."),
-        liens=[("Code ↗", "Code ↗", GH + "/etudes-football-feminin")],
+        liens=[("Code ↗", "Code ↗", GH + "/womens-football-studies")],
     ),
     # ------------------------------------------------------------------ étude courte : fiabilité des statistiques
     dict(
@@ -312,7 +312,7 @@ PROJETS = [
         ],
         limites=("« Fiable » veut dire reproductible : une partie de cette stabilité vient du style de l'équipe, pas seulement de la joueuse. Les postes sont regroupés largement. Comparaison masculine sur une seule saison (2015/16).",
                  "“Reliable” means repeatable: part of that stability comes from the team's style, not only the player. Positions are grouped broadly. Men's comparison on a single season (2015/16)."),
-        liens=[("Code ↗", "Code ↗", GH + "/etudes-football-feminin")],
+        liens=[("Code ↗", "Code ↗", GH + "/womens-football-studies")],
     ),
     # ------------------------------------------------------------------ étude courte : test du quart supérieur
     dict(
@@ -343,7 +343,7 @@ PROJETS = [
         ],
         limites=("Saison masculine ancienne (2015/16), seule disponible en données ouvertes complètes. Une statistique par 90 dépend aussi du temps de possession : plus de pressions peut venir de plus de ballons à presser. Les événements ne mesurent pas l'intensité physique : ce test ne remplace pas celui de SkillCorner.",
                  "Old men's season (2015/16), the only complete one in open data. A per-90 statistic also depends on possession time: more pressures can come from more balls to press. Events do not measure physical intensity: this test does not replace SkillCorner's."),
-        liens=[("Code ↗", "Code ↗", GH + "/etudes-football-feminin")],
+        liens=[("Code ↗", "Code ↗", GH + "/womens-football-studies")],
     ),
     # ------------------------------------------------------------------ étude courte : phases de jeu en Liga F
     dict(
@@ -375,7 +375,7 @@ PROJETS = [
         ],
         limites=("Une saison et 16 équipes : la corrélation entre équipes repose sur 16 points. Le temps de possession est reconstruit à partir des événements. Corrélation, pas causalité : une équipe qui mène peut passer moins pour gérer.",
                  "One season and 16 teams: the between-team correlation rests on 16 points. Possession time is rebuilt from events. Correlation, not causation: a team that leads may pass less to manage the game."),
-        liens=[("Code ↗", "Code ↗", GH + "/etudes-football-feminin")],
+        liens=[("Code ↗", "Code ↗", GH + "/womens-football-studies")],
     ),
     # ------------------------------------------------------------------ étude courte : cinq championnats
     dict(
@@ -409,7 +409,7 @@ PROJETS = [
         ],
         limites=("Une saison par championnat. Sur 40 comparaisons, une ou deux lettres peuvent être dues au hasard, et une case vide veut dire « pas de différence nette », pas « identiques ». Données d'événements : ni vitesse, ni intensité, ni courses sans ballon.",
                  "One season per league. Out of 40 comparisons, one or two letters may be due to chance, and an empty cell means “no clear difference”, not “identical”. Event data: no speed, intensity or off-ball runs."),
-        liens=[("Code ↗", "Code ↗", GH + "/etudes-football-feminin")],
+        liens=[("Code ↗", "Code ↗", GH + "/womens-football-studies")],
     ),
     # ------------------------------------------------------------------ étude courte : grand stade
     dict(
@@ -442,7 +442,7 @@ PROJETS = [
         ],
         limites=("Les clubs choisissent leurs affiches : promotion, prix des billets et enjeu ne sont pas corrigés. L'affluence annoncée peut compter des billets vendus plutôt que des personnes présentes. Recettes et coûts ne sont pas mesurés : l'étude ne dit pas si l'opération est rentable. Données : Wikipédia (CC BY-SA 4.0), scores contrôlés avec StatsBomb Open Data.",
                  "Clubs choose their fixtures: promotion, ticket prices and stakes are not corrected for. Announced attendance may count tickets sold rather than people present. Revenue and costs are not measured: the study does not say whether it pays off. Data: Wikipedia (CC BY-SA 4.0), scores checked against StatsBomb Open Data."),
-        liens=[("Code ↗", "Code ↗", GH + "/etudes-football-feminin")],
+        liens=[("Code ↗", "Code ↗", GH + "/womens-football-studies")],
     ),
     # ------------------------------------------------------------------ Lois du Jeu
     dict(

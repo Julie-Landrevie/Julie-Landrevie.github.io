@@ -51,7 +51,7 @@ METHODE = [
 
 from projets import PROJETS, AUTRES  # noqa: E402
 
-TESTS = {"mpg-optimizer": 33, "etudes-football-feminin": 32, "vestiaire-metrics": 21, "pass-network": 18, "lois-du-jeu-ia": 17,
+TESTS = {"mpg-optimizer": 33, "womens-football-studies": 32, "vestiaire-metrics": 21, "pass-network": 18, "lois-du-jeu-ia": 17,
          "womens-football-opportunity": 17, "scoutpro-football": 10, "womens-league-simulator": 25}
 
 NULS = [
@@ -101,23 +101,23 @@ PREUVES = [
     ("520", ("joueurs croisés MPG × FBref", "players matched MPG × FBref"), "mpg", GH + "/mpg-optimizer", "README"),
     ("24,8 %", ("chances de titre de l'Espagne selon le modèle", "Spain's title chance per the model"), "wc", GH + "/world-cup-predictor", "README"),
     ("39,8 %", ("Part du xG hors penalty née des phases arrêtées jouées dans la moitié adverse, femmes et hommes", "Share of non-penalty xG from set pieces taken in the opponent's half, women and men"),
-     "phases-arretees", "https://github.com/Julie-Landrevie/etudes-football-feminin/blob/main/resultats/etude2_differences.csv", "etude2_differences.csv"),
+     "phases-arretees", "https://github.com/Julie-Landrevie/womens-football-studies/blob/main/results/study2_differences.csv", "study2_differences.csv"),
     ("46,9 %", ("Même mesure à la Coupe du monde féminine 2023, la plus élevée des compétitions féminines", "Same measure at the 2023 Women's World Cup, the highest of the women's competitions"),
-     "phases-arretees", "https://github.com/Julie-Landrevie/etudes-football-feminin/blob/main/resultats/etude2_par_competition.csv", "etude2_par_competition.csv"),
+     "phases-arretees", "https://github.com/Julie-Landrevie/womens-football-studies/blob/main/results/study2_by_competition.csv", "study2_by_competition.csv"),
     ("60,9 %", ("Réussite des penalties féminins en séance de tirs au but (87), contre 76,2 % en match", "Women's penalty conversion in shootouts (87), against 76.2% in matches"),
-     "penalties", "https://github.com/Julie-Landrevie/etudes-football-feminin/blob/main/resultats/etude3_reussite.csv", "etude3_reussite.csv"),
+     "penalties", "https://github.com/Julie-Landrevie/womens-football-studies/blob/main/results/study3_conversion.csv", "study3_conversion.csv"),
     ("22 / 24", ("Statistiques par 90 min fiables sur une saison de WSL (fiabilité ≥ 0,7)", "Per-90 statistics reliable over a WSL season (reliability ≥ 0.7)"),
-     "fiabilite", "https://github.com/Julie-Landrevie/etudes-football-feminin/blob/main/resultats/etude1_fiabilite.csv", "etude1_fiabilite.csv"),
+     "fiabilite", "https://github.com/Julie-Landrevie/womens-football-studies/blob/main/results/study1_reliability.csv", "study1_reliability.csv"),
     ("2 026 min", ("Minutes pour que les contres deviennent une statistique fiable en WSL", "Minutes for blocks to become a reliable statistic in the WSL"),
-     "fiabilite", "https://github.com/Julie-Landrevie/etudes-football-feminin/blob/main/resultats/etude1_fiabilite.csv", "etude1_fiabilite.csv"),
+     "fiabilite", "https://github.com/Julie-Landrevie/womens-football-studies/blob/main/results/study1_reliability.csv", "study1_reliability.csv"),
     ("39 %", ("Joueuses de WSL au-dessus du quart supérieur de Premier League en pressions (25 % attendus)", "WSL players above the Premier League top quarter for pressures (25% expected)"),
-     "quart-superieur", "https://github.com/Julie-Landrevie/etudes-football-feminin/blob/main/resultats/etude4_quart_superieur.csv", "etude4_quart_superieur.csv"),
+     "quart-superieur", "https://github.com/Julie-Landrevie/womens-football-studies/blob/main/results/study4_top_quarter.csv", "study4_top_quarter.csv"),
     ("−0,14", ("Liga F : lien passes par minute – points au sein d'une équipe, d'un match à l'autre", "Liga F: passes per minute vs points within a team, match to match"),
-     "phases-ligaf", "https://github.com/Julie-Landrevie/etudes-football-feminin/blob/main/resultats/etude5_resultats.csv", "etude5_resultats.csv"),
+     "phases-ligaf", "https://github.com/Julie-Landrevie/womens-football-studies/blob/main/results/study5_results.csv", "study5_results.csv"),
     ("0 – 15 %", ("Part des écarts de style entre équipes expliquée par leur championnat (huit dimensions)", "Share of style differences between teams explained by their league (eight dimensions)"),
-     "cinq-championnats", "https://github.com/Julie-Landrevie/etudes-football-feminin/blob/main/resultats/etude6_style.csv", "etude6_style.csv"),
+     "cinq-championnats", "https://github.com/Julie-Landrevie/womens-football-studies/blob/main/results/study6_style.csv", "study6_style.csv"),
     ("×4,7", ("Affluence d'un match de WSL dans le stade de l'équipe masculine, à équipe et adversaire comparables", "Crowd at a WSL match in the men's stadium, for the same team and opponent"),
-     "grand-stade", "https://github.com/Julie-Landrevie/etudes-football-feminin/blob/main/resultats/etude7_resultats.csv", "etude7_resultats.csv"),
+     "grand-stade", "https://github.com/Julie-Landrevie/womens-football-studies/blob/main/results/study7_results.csv", "study7_results.csv"),
     ("+0,37", ("Lien entre classement en pressions et possession de l'équipe, même après correction par zone", "Link between pressures ranking and team possession, even after zone correction"),
      "opportunites", GH + "/womens-football-opportunity/blob/main/outputs/comparaison/tables/zone_dependance_possession.csv", "zone_dependance_possession.csv"),
     ("×1,33", ("Pressions par minute d'une remplaçante, comparée à elle-même titulaire sur la même fenêtre de match", "Pressures per minute for a substitute, compared with herself as a starter over the same match window"),
