@@ -51,7 +51,7 @@ METHODE = [
 
 from projets import PROJETS, AUTRES  # noqa: E402
 
-TESTS = {"mpg-optimizer": 33, "womens-football-studies": 54, "vestiaire-metrics": 21, "pass-network": 18, "lois-du-jeu-ia": 17,
+TESTS = {"mpg-optimizer": 33, "womens-football-studies": 59, "vestiaire-metrics": 21, "pass-network": 18, "lois-du-jeu-ia": 17,
          "womens-football-opportunity": 17, "scoutpro-football": 10, "womens-league-simulator": 25}
 
 NULS = [
@@ -89,6 +89,9 @@ NULS = [
     (("Après le grand stade, pas de hausse visible au stade habituel", "After the big stadium, no visible rise at the usual ground"),
      ("×0,90 [×0,77 ; ×1,04] pour les matchs suivants de la même saison, en WSL, à adversaire et mois comparables.",
       "×0.90 [×0.77; ×1.04] for the following matches of the same season, in the WSL, for similar opponents and months."), "grand-stade"),
+    (("Les buts sur corner ne se répètent pas d'une saison à l'autre", "Goals from corners do not repeat from season to season"),
+     ("Lien de 0,06 [−0,18 ; 0,22] entre une saison et la suivante, sur 79 paires en NWSL (2017-2026). Le reste du jeu, lui, se répète en partie (xG hors corners : 0,61).",
+      "A 0.06 link [−0.18; 0.22] between one season and the next, over 79 pairs in the NWSL (2017–2026). The rest of the game does repeat in part (xG outside corners: 0.61)."), "corners"),
     (("Second ballon sur corner : pas une qualité stable d'équipe", "Second balls from corners: not a stable team quality"),
      ("Fiabilité de 0,12 [−0,29 ; +0,35] sur une saison en attaque, 0,11 [−0,19 ; +0,32] en défense. Même lecture chez les hommes.",
       "Reliability of 0.12 [−0.29; +0.35] over a season in attack, 0.11 [−0.19; +0.32] in defence. Same reading in the men's leagues."), "corners"),
