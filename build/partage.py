@@ -16,9 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # nom de la page, adresse de destination, miniature, titre, description
 LIENS = [
     ("portfolio", SITE + "/", "00_portfolio", "Julie Landrevie — Data & performance football",
-     "Portfolio : 17 études en football (féminin en priorité), données et code ouverts, en français et en anglais."),
+     "Portfolio : 20 projets en football (féminin en priorité), données et code ouverts, en français et en anglais."),
     ("portfolio-en", SITE + "/?lang=en", "00_portfolio", "Julie Landrevie — Football data & performance",
-     "Portfolio: 16 football studies (women's football first), open data and code, in English and French."),
+     "Portfolio: 20 football projects (women's football first), open data and code, in English and French."),
     ("charge", SITE + "/#charge", "01_suivi_charge", "Suivi de charge et de forme en football féminin d’élite",
      "50 joueuses, 2 saisons, 10 075 fichiers GPS : contrôle qualité, ACWR, alertes lisibles par un staff (données SoccerMon)."),
     ("tableau-de-bord", SITE + "/womens-football-load-monitoring/", "23_tableau_de_bord_charge",
@@ -47,6 +47,8 @@ LIENS = [
      "Qui joue encore quoi en France, en Angleterre, en Espagne et en Allemagne ? 20 000 fins de saison simulées."),
     ("app-simulateur", "https://womens-league-simulator.streamlit.app", "29_simulateur", "Application — Simulateur de fin de saison",
      "Titre, Ligue des champions, maintien : les courses de quatre championnats féminins, mises à jour deux fois par semaine."),
+    ("corners", SITE + "/#corners", "30_corners", "Corners : que peut-on croire au bout d’une saison ?",
+     "Une saison montre comment une équipe joue ses corners, pas ce qu’ils rapportent. Et jouer court rapporte moins (données StatsBomb)."),
     ("grand-stade", SITE + "/#grand-stade", "28_grand_stade", "Le grand stade, bonne affaire pour les équipes féminines ?",
      "Près de cinq fois plus de public en WSL, sans changement visible sur le terrain (données Wikipédia)."),
     ("lois", SITE + "/#lois", "07_lois_du_jeu_ia", "Assistant IA sur les Lois du Jeu : RAG et évaluation",

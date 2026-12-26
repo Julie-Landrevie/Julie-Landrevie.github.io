@@ -444,6 +444,47 @@ PROJETS = [
                  "Clubs choose their fixtures: promotion, ticket prices and stakes are not corrected for. Announced attendance may count tickets sold rather than people present. Revenue and costs are not measured: the study does not say whether it pays off. Data: Wikipedia (CC BY-SA 4.0), scores checked against StatsBomb Open Data."),
         liens=[("Code ↗", "Code ↗", GH + "/womens-football-studies")],
     ),
+    # ------------------------------------------------------------------ étude courte : corners
+    dict(
+        id="corners", portes=["performance"], ordre={"performance": 13, "tout": 14},
+        annee="2026", stack=["Python", "pandas", "numpy", "pytest", "StatsBomb Open Data"],
+        titre=("Corners : que peut-on croire au bout d'une saison ?",
+               "Corners: what can be trusted after one season?"),
+        question=("Les buts sur corner sont trop rares pour juger une équipe. Le premier contact, le second ballon, le tir ou le xG disent-ils quelque chose plus tôt ? Et jouer court, est-ce utile ?",
+                  "Goals from corners are too rare to judge a team. Do first contacts, second balls, shots or xG say something sooner? And does playing short help?"),
+        chiffres=[
+            (("0,74", "0.74"), ("de fiabilité sur une saison pour la part de corners joués court (IC 95 % 0,60 à 0,82) : un choix d'équipe qui se mesure",
+                                "season reliability for the share of corners played short (95% CI 0.60 to 0.82): a team choice you can measure")),
+            (("0,54", "0.54"), ("pour le premier contact, la plus fiable des cinq étapes du corner direct (IC 95 % 0,41 à 0,64) : il faut deux saisons",
+                                "for first contact, the most reliable of the five steps of a direct corner (95% CI 0.41 to 0.64): it takes two seasons")),
+            (("−1,1", "−1.1"), ("xG pour 100 corners quand une équipe joue court plutôt que direct (IC 95 % −1,7 à −0,5)",
+                                "xG per 100 corners when a team plays short rather than direct (95% CI −1.7 to −0.5)")),
+        ],
+        sections=[
+            S("Une saison montre comment une équipe joue ses corners, pas ce qu'ils rapportent", "One season shows how a team plays its corners, not what they bring",
+              ["Mon programme lit 10 402 corners de huit saisons de championnats féminins, action par action : qui touche le ballon en premier, qui récupère le second ballon, y a-t-il un tir, quel xG, un but ? Puis je coupe au hasard les matchs de chaque équipe en deux moitiés : une mesure fiable donne la même réponse des deux côtés.",
+               "Aucune des cinq étapes n'atteint 0,7, le seuil habituel, en une saison. La meilleure, le premier contact en attaque, demande environ 43 matchs. Gagner le second ballon ne ressort pas comme une qualité stable d'une équipe. La part de corners joués court, elle, est un choix régulier : de 1 % à 38 % selon les équipes.",
+               "Le même calcul sur 15 482 corners de quatre championnats masculins (2015/16) donne la même lecture."],
+              ["My code reads 10,402 corners from eight women's league seasons, action by action: who touches the ball first, who gets the second ball, is there a shot, how much xG, a goal? Then I split each team's matches at random into two halves: a reliable measure gives the same answer on both sides.",
+               "None of the five steps reaches 0.7, the usual threshold, within a season. The best one, first contact in attack, needs about 43 matches. Winning the second ball does not show up as a stable team quality. The share of corners played short does: it is a steady choice, from 1% to 38% depending on the team.",
+               "The same calculation on 15,482 corners from four men's leagues (2015/16) reads the same way."],
+              [("etudes_corners_fiabilite.webp", "Fiabilité de chaque étape du corner sur 22 matchs, femmes et hommes (graphique en anglais).", "Reliability of each step of a corner over 22 matches, women and men.")]),
+            S("Le corner joué court rapporte moins", "Corners played short bring less",
+              ["Une passe courte n'est pas disputée : je mesure donc le premier ballon après le centre, et non après le corner. À même équipe et même score, un corner joué court donne moins de tirs (−8,2 pour 100) et moins de xG (−1,1) qu'un corner direct. Chez les hommes, l'écart va dans le même sens (−4,1 tirs, −0,6 xG).",
+               "J'ai mis à part les corners joués en menant après la 85e minute : ils servent souvent à garder le ballon, et seuls 32 % des corners courts entrent alors dans la surface, contre 71 % le reste du temps. Jouer court ne se justifie pas non plus par la peur du contre : un tir adverse suit dans les 20 secondes après 0,5 % des corners directs seulement."],
+              ["A short pass is not contested, so I measure the first ball after the cross, not after the corner. For the same team and score, a corner played short brings fewer shots (−8.2 per 100) and less xG (−1.1) than a direct one. The men's leagues point the same way (−4.1 shots, −0.6 xG).",
+               "I set apart corners taken when leading after the 85th minute: they are often meant to keep the ball, and only 32% of short corners then reach the box, against 71% the rest of the time. Fear of the counter does not justify playing short either: an opponent's shot follows within 20 seconds on only 0.5% of direct corners."],
+              [("etudes_corners_courts.webp", "Tirs, xG et buts pour 100 corners : direct ou joué court (graphique en anglais).", "Shots, xG and goals per 100 corners: direct or played short.")]),
+            S("Équipe, championnat, score, style : ce qui compte", "Team, league, score, style: what matters",
+              ["Les équipes diffèrent vraiment sur la façon de jouer leurs corners, sur le premier contact et sur le xG. Le championnat ne change presque rien aux tirs et au xG. Une équipe menée tire un peu plus de ses corners. Les équipes qui ont le ballon et pressent haut obtiennent plus de corners et en jouent plus en court, sans lien démontré avec le xG par corner.",
+               "Tout réuni, ces facteurs expliquent environ 1,5 % des écarts de xG d'un corner à l'autre. Le reste tient au corner lui-même et au hasard."],
+              ["Teams really differ in how they play corners, in first contacts and in xG. The league changes almost nothing for shots and xG. A team that is behind gets a little more from its corners. Teams that keep the ball and press high win more corners and play more of them short, with no link shown with xG per corner.",
+               "Taken together, these factors explain about 1.5% of the differences in xG from one corner to the next. The rest is the corner itself, and chance."]),
+        ],
+        limites=("Les équipes choisissent quand jouer court : l'écart est un lien, pas un conseil prouvé. Premier contact et second ballon sont déduits de l'ordre des actions. Les données masculines datent de 2015/16, les féminines de 2018 à 2024 : je ne compare pas leurs niveaux. Fenêtre de 8 secondes et règle des corners courts : Jaime Oriol Goicoechea (Hudl, 2026). Données : StatsBomb Open Data.",
+                 "Teams choose when to play short: the gap is a link, not proven advice. First contact and second ball are deduced from the order of events. The men's data are from 2015/16, the women's from 2018 to 2024: I do not compare their levels. 8-second window and short-corner rule: Jaime Oriol Goicoechea (Hudl, 2026). Data: StatsBomb Open Data."),
+        liens=[("Code ↗", "Code ↗", GH + "/womens-football-studies")],
+    ),
     # ------------------------------------------------------------------ Lois du Jeu
     dict(
         id="lois", portes=["data-ia"], ordre={"data-ia": 1, "tout": 3},
@@ -533,7 +574,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ tennis de table
     dict(
-        id="tennis", portes=["performance"], ordre={"performance": 13, "tout": 14},
+        id="tennis", portes=["performance"], ordre={"performance": 14, "tout": 15},
         annee="2025", stack=["Dartfish", "Panneau de codage", "Mesure d'angles", "Excel"],
         stack_en=["Dartfish", "Coding panel", "Angle measurement", "Excel"],
         titre=("Rapport de match : finale de tennis de table codée point par point",
@@ -572,7 +613,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ tracking
     dict(
-        id="tracking", portes=["performance", "data-ia"], ordre={"performance": 14, "data-ia": 8, "tout": 15},
+        id="tracking", portes=["performance", "data-ia"], ordre={"performance": 15, "data-ia": 8, "tout": 16},
         annee="2026", stack=["Python", "pandas", "NumPy", "Plotly", "Streamlit"],
         titre=("Intensité physique et données de tracking", "Physical intensity from tracking data"),
         question=("Une vitesse mesurée est-elle physiquement possible avant d'être interprétée ?",
@@ -607,7 +648,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ ScoutPro
     dict(
-        id="scoutpro", portes=["performance"], ordre={"performance": 15, "tout": 16},
+        id="scoutpro", portes=["performance"], ordre={"performance": 16, "tout": 17},
         apercu="scout_caicedo_1.webp",
         annee="2026", stack=["Python", "pandas", "Streamlit", "Plotly", "pytest", "StatsBomb Open Data"],
         titre=("ScoutPro : profils de joueuses et de joueurs pour le recrutement",
@@ -645,7 +686,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ xG et passes
     dict(
-        id="xg", portes=["performance", "data-ia"], ordre={"performance": 16, "data-ia": 10, "tout": 17},
+        id="xg", portes=["performance", "data-ia"], ordre={"performance": 17, "data-ia": 10, "tout": 18},
         annee="2026", stack=["Python", "pandas", "mplsoccer", "networkx", "Streamlit"],
         titre=("xG, profils de tir et réseaux de passes", "xG, shooting profiles and passing networks"),
         question=("Qui crée de vraies occasions, et par où passe le jeu ?",
@@ -678,7 +719,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ MPG
     dict(
-        id="mpg", portes=["data-ia"], ordre={"data-ia": 3, "tout": 18},
+        id="mpg", portes=["data-ia"], ordre={"data-ia": 3, "tout": 19},
         annee="2026", stack=["Python", "API", "PuLP", "Streamlit", "unittest"],
         titre=("MPG Optimizer : collecte automatisée et optimisation", "MPG Optimizer: automated collection and optimisation"),
         question=("Peut-on composer la meilleure équipe sous contrainte de budget à partir de données croisées ?",
@@ -704,7 +745,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ World Cup
     dict(
-        id="wc", portes=["data-ia"], ordre={"data-ia": 9, "tout": 19},
+        id="wc", portes=["data-ia"], ordre={"data-ia": 9, "tout": 20},
         annee="2026", stack=["Python", "NumPy", "pandas", "SciPy", "Streamlit"],
         titre=("World Cup 2026 Predictor : modèle de Poisson", "World Cup 2026 Predictor: Poisson model"),
         question=("Un modèle simple fait-il mieux que les cotes des bookmakers ?",

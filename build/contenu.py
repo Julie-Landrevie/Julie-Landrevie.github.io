@@ -51,7 +51,7 @@ METHODE = [
 
 from projets import PROJETS, AUTRES  # noqa: E402
 
-TESTS = {"mpg-optimizer": 33, "womens-football-studies": 32, "vestiaire-metrics": 21, "pass-network": 18, "lois-du-jeu-ia": 17,
+TESTS = {"mpg-optimizer": 33, "womens-football-studies": 49, "vestiaire-metrics": 21, "pass-network": 18, "lois-du-jeu-ia": 17,
          "womens-football-opportunity": 17, "scoutpro-football": 10, "womens-league-simulator": 25}
 
 NULS = [
@@ -86,6 +86,9 @@ NULS = [
     (("Grand stade : pas d'effet visible sur le terrain", "Big stadium: no visible effect on the pitch"),
      ("−0,04 but d'écart par match [−0,41 ; +0,33] pour les équipes de WSL, une fois la force des équipes prise en compte. L'intervalle est trop large pour conclure à l'absence d'effet.",
       "−0.04 goal difference per match [−0.41; +0.33] for WSL teams, once team strength is taken into account. The interval is too wide to conclude there is no effect."), "grand-stade"),
+    (("Second ballon sur corner : pas une qualité stable d'équipe", "Second balls from corners: not a stable team quality"),
+     ("Fiabilité de 0,12 [−0,29 ; +0,35] sur une saison en attaque, 0,11 [−0,19 ; +0,32] en défense. Même lecture chez les hommes.",
+      "Reliability of 0.12 [−0.29; +0.35] over a season in attack, 0.11 [−0.19; +0.32] in defence. Same reading in the men's leagues."), "corners"),
     (("Elo ou Poisson : à égalité pour prévoir une saison", "Elo or Poisson: level at predicting a season"),
      ("Écart de −0,003 [−0,008 ; +0,002] sur 16 saisons de championnats féminins. Je garde Poisson pour une raison pratique, pas parce qu'il prévoit mieux.",
       "A −0.003 gap [−0.008; +0.002] over 16 women's league seasons. I keep Poisson for a practical reason, not because it predicts better."), "simulateur"),
@@ -118,6 +121,10 @@ PREUVES = [
      "cinq-championnats", "https://github.com/Julie-Landrevie/womens-football-studies/blob/main/results/study6_style.csv", "study6_style.csv"),
     ("×4,7", ("Affluence d'un match de WSL dans le stade de l'équipe masculine, à équipe et adversaire comparables", "Crowd at a WSL match in the men's stadium, for the same team and opponent"),
      "grand-stade", "https://github.com/Julie-Landrevie/womens-football-studies/blob/main/results/study7_results.csv", "study7_results.csv"),
+    ("0,74", ("Fiabilité, sur une saison, de la part de corners joués court (0,54 au mieux pour ce que les corners rapportent)", "Season reliability of the share of corners played short (0.54 at best for what corners bring)"),
+     "corners", "https://github.com/Julie-Landrevie/womens-football-studies/blob/main/results/study8_women_men_reliability.csv", "study8_women_men_reliability.csv"),
+    ("−1,1", ("xG pour 100 corners : joué court contre direct, à même équipe et même score", "xG per 100 corners: played short against direct, same team and score"),
+     "corners", "https://github.com/Julie-Landrevie/womens-football-studies/blob/main/results/study8_risk.csv", "study8_risk.csv"),
     ("+0,37", ("Lien entre classement en pressions et possession de l'équipe, même après correction par zone", "Link between pressures ranking and team possession, even after zone correction"),
      "opportunites", GH + "/womens-football-opportunity/blob/main/outputs/comparaison/tables/zone_dependance_possession.csv", "zone_dependance_possession.csv"),
     ("×1,33", ("Pressions par minute d'une remplaçante, comparée à elle-même titulaire sur la même fenêtre de match", "Pressures per minute for a substitute, compared with herself as a starter over the same match window"),
