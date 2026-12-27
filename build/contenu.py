@@ -51,7 +51,7 @@ METHODE = [
 
 from projets import PROJETS, AUTRES  # noqa: E402
 
-TESTS = {"mpg-optimizer": 33, "womens-football-studies": 66, "vestiaire-metrics": 21, "pass-network": 18, "lois-du-jeu-ia": 17,
+TESTS = {"mpg-optimizer": 33, "womens-football-studies": 71, "vestiaire-metrics": 21, "pass-network": 18, "lois-du-jeu-ia": 17,
          "womens-football-opportunity": 17, "scoutpro-football": 10, "womens-league-simulator": 25}
 
 NULS = [
@@ -89,6 +89,9 @@ NULS = [
     (("Après le grand stade, pas de hausse visible au stade habituel", "After the big stadium, no visible rise at the usual ground"),
      ("×0,90 [×0,77 ; ×1,04] pour les matchs suivants de la même saison, en WSL, à adversaire et mois comparables.",
       "×0.90 [×0.77; ×1.04] for the following matches of the same season, in the WSL, for similar opponents and months."), "grand-stade"),
+    (("Faire plus d'actions défensives n'est pas un signe de meilleure défenseure", "Making more defensive actions is not a sign of a better defender"),
+     ("Les défenseures sélectionnées en équipe nationale en font moins (−0,45 écart-type [−0,69 ; −0,20]). Une fois la force du club retirée, aucune des sept mesures ne les distingue.",
+      "Defenders selected for their country make fewer (−0.45 standard deviation [−0.69; −0.20]). Once the strength of the club is removed, none of the seven measures tells them apart."), "actions-defensives"),
     (("Donner une valeur aux actions défensives ne les rend pas fiables plus vite", "Valuing defensive actions does not make them reliable sooner"),
      ("Fiabilité de 0,44 [0,37 ; 0,51] pour la valeur nette, contre 0,81 [0,79 ; 0,83] pour le simple nombre d'actions, sur 1 106 joueuses-saisons. Des valeurs distribuées au hasard donnent 0,37.",
       "Reliability of 0.44 [0.37; 0.51] for net value, against 0.81 [0.79; 0.83] for the plain number of actions, over 1,106 player-seasons. Values dealt at random give 0.37."), "actions-defensives"),

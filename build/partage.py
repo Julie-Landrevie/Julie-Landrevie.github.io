@@ -50,7 +50,7 @@ LIENS = [
     ("corners", SITE + "/#corners", "30_corners", "Corners : que peut-on croire au bout d’une saison ?",
      "Une saison montre comment une équipe joue ses corners, pas ce qu’ils rapportent. Et jouer court rapporte moins (données StatsBomb)."),
     ("actions-defensives", SITE + "/#actions-defensives", "31_actions_defensives", "Actions défensives : les compter ou leur donner une valeur ?",
-     "Le nombre d’actions est fiable en 840 minutes environ, leur valeur en 4 580 : huit saisons de championnats féminins (données StatsBomb)."),
+     "Compter est fiable plus vite (840 minutes contre 4 580), mais faire plus d’actions n’est pas défendre mieux : cinq championnats féminins (données StatsBomb)."),
     ("grand-stade", SITE + "/#grand-stade", "28_grand_stade", "Le grand stade, bonne affaire pour les équipes féminines ?",
      "Près de cinq fois plus de public en WSL, sans changement visible sur le terrain (données Wikipédia)."),
     ("lois", SITE + "/#lois", "07_lois_du_jeu_ia", "Assistant IA sur les Lois du Jeu : RAG et évaluation",
