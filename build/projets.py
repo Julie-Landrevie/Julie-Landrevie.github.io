@@ -497,6 +497,42 @@ PROJETS = [
                  "Teams choose when to play short: the gap is a link, not proven advice. First contact and second ball are deduced from the order of events. The men's data are from 2015/16, the women's from 2018 to 2024: I do not compare their levels. 8-second window and short-corner rule: Jaime Oriol Goicoechea (Hudl, 2026). Data: StatsBomb Open Data; from season to season, American Soccer Analysis (CC BY-SA 4.0) and nwslR."),
         liens=[("Code ↗", "Code ↗", GH + "/womens-football-studies")],
     ),
+    # ------------------------------------------------------------------ étude courte : actions défensives
+    dict(
+        id="actions-defensives", portes=["performance", "data-ia"], ordre={"performance": 14, "data-ia": 11, "tout": 15},
+        annee="2026", stack=["Python", "pandas", "scikit-learn", "pytest", "StatsBomb Open Data"],
+        titre=("Actions défensives : les compter ou leur donner une valeur ?",
+               "Defensive actions: count them or value them?"),
+        question=("Un dégagement sur la ligne vaut plus qu'un dégagement au milieu du terrain. Si on donne une valeur à chaque action, peut-on se fier à la mesure en moins de minutes ?",
+                  "A clearance on the line is worth more than one in midfield. If each action is given a value, can the measure be trusted in fewer minutes?"),
+        chiffres=[
+            (("840", "840"), ("minutes pour que le nombre d'actions défensives d'une joueuse soit fiable, à poste égal (IC 95 % 750 à 980)",
+                              "minutes before a player's number of defensive actions is reliable, same role (95% CI 750 to 980)")),
+            (("4 580", "4,580"), ("minutes pour leur valeur nette : plus de deux saisons complètes de 22 matchs (IC 95 % 3 490 à 6 270)",
+                                  "minutes for their net value: more than two full 22-match seasons (95% CI 3,490 to 6,270)")),
+            (("8 / 8", "8 / 8"), ("saisons de championnat où compter est plus fiable que donner une valeur",
+                                  "league seasons where counting is more reliable than valuing")),
+        ],
+        sections=[
+            S("Compter est plus fiable, dans chaque championnat et chaque saison", "Counting is more reliable, in every league and every season",
+              ["Un modèle estime, à chaque ballon, la chance de marquer et d'encaisser dans les dix actions suivantes. La valeur d'un tacle, d'une interception, d'une récupération, d'un dégagement ou d'un contre est ce qu'il change à ces chances. Chaque championnat est évalué par un modèle entraîné sur les autres.",
+               "Je coupe ensuite au hasard les matchs de 1 106 joueuses-saisons en deux moitiés, et je compare chaque joueuse à celles du même poste. Le nombre d'actions dépasse 0,7, le seuil habituel, partout : en WSL (0,78 à 0,80 sur quatre saisons), en Frauen-Bundesliga (0,86), en Liga F (0,83), en Serie A (0,83) et en NWSL (0,76). La valeur nette ne l'atteint jamais : de 0,23 à 0,59.",
+               "Il manque la France : son championnat féminin n'a pas de données d'événements ouvertes."],
+              ["A model estimates, for every ball, the chance of scoring and conceding within the next ten actions. The value of a tackle, an interception, a recovery, a clearance or a block is what it changes in those chances. Each league is valued by a model trained on the others.",
+               "I then split the matches of 1,106 player-seasons at random into two halves, and compare each player with the same role. The number of actions passes 0.7, the usual threshold, everywhere: in the WSL (0.78 to 0.80 over four seasons), the Frauen-Bundesliga (0.86), Liga F (0.83), Serie A (0.83) and the NWSL (0.76). The net value never does: 0.23 to 0.59.",
+               "France is missing: its women's league has no open event data."],
+              [("etudes_defense_fiabilite.webp", "Fiabilité des actions défensives, comptées ou valorisées, par championnat et par saison (graphique en anglais).", "Reliability of defensive actions, counted or valued, by league and season.")]),
+            S("Pourquoi la valeur demande cinq fois plus de minutes", "Why value needs five times more minutes",
+              ["Dix pour cent des actions portent environ la moitié de la valeur, et ce qui suit une action dépend aussi des coéquipières, des adversaires et de la chance. La valeur moyenne d'une action ne se répète presque pas (0,17), et des valeurs distribuées au hasard font presque aussi bien (0,37 contre 0,44).",
+               "Sur la moitié des matchs d'une joueuse, le nombre d'actions annonce même mieux la valeur de l'autre moitié que la valeur elle-même (0,36 contre 0,28). Pour un staff : partir du nombre d'actions pour le poste, et garder la valeur pour lire un moment précis, pas pour classer des joueuses."],
+              ["Ten per cent of the actions carry about half of the value, and what follows an action also depends on team-mates, opponents and luck. The average value of an action hardly repeats (0.17), and values dealt at random do nearly as well (0.37 against 0.44).",
+               "Over half of a player's matches, the number of actions even announces the value of the other half better than the value itself (0.36 against 0.28). For a staff: start from the number of actions for the role, and keep the value for reading a single moment, not for ranking players."],
+              [("etudes_defense_minutes.webp", "Minutes nécessaires pour une fiabilité de 0,7, selon la mesure (graphique en anglais).", "Minutes needed for a reliability of 0.7, by measure.")]),
+        ],
+        limites=("Fiable veut dire « qui se répète », pas « juste » : un grand nombre d'actions peut aussi venir d'une équipe qui défend beaucoup ou d'un mauvais placement. Les événements ne voient pas ce qui a été empêché. C'est un modèle de valeur parmi d'autres ; des données de tracking pourraient faire mieux. Une seule saison par championnat hors WSL. Données : StatsBomb Open Data.",
+                 "Reliable means “it repeats”, not “it is right”: a high number of actions can also come from a team that defends a lot or from poor positioning. Events do not see what was prevented. This is one value model among others; tracking data could do better. One season per league outside the WSL. Data: StatsBomb Open Data."),
+        liens=[("Code ↗", "Code ↗", GH + "/womens-football-studies")],
+    ),
     # ------------------------------------------------------------------ Lois du Jeu
     dict(
         id="lois", portes=["data-ia"], ordre={"data-ia": 1, "tout": 3},
@@ -586,7 +622,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ tennis de table
     dict(
-        id="tennis", portes=["performance"], ordre={"performance": 14, "tout": 15},
+        id="tennis", portes=["performance"], ordre={"performance": 15, "tout": 16},
         annee="2025", stack=["Dartfish", "Panneau de codage", "Mesure d'angles", "Excel"],
         stack_en=["Dartfish", "Coding panel", "Angle measurement", "Excel"],
         titre=("Rapport de match : finale de tennis de table codée point par point",
@@ -625,7 +661,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ tracking
     dict(
-        id="tracking", portes=["performance", "data-ia"], ordre={"performance": 15, "data-ia": 8, "tout": 16},
+        id="tracking", portes=["performance", "data-ia"], ordre={"performance": 16, "data-ia": 8, "tout": 17},
         annee="2026", stack=["Python", "pandas", "NumPy", "Plotly", "Streamlit"],
         titre=("Intensité physique et données de tracking", "Physical intensity from tracking data"),
         question=("Une vitesse mesurée est-elle physiquement possible avant d'être interprétée ?",
@@ -660,7 +696,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ ScoutPro
     dict(
-        id="scoutpro", portes=["performance"], ordre={"performance": 16, "tout": 17},
+        id="scoutpro", portes=["performance"], ordre={"performance": 17, "tout": 18},
         apercu="scout_caicedo_1.webp",
         annee="2026", stack=["Python", "pandas", "Streamlit", "Plotly", "pytest", "StatsBomb Open Data"],
         titre=("ScoutPro : profils de joueuses et de joueurs pour le recrutement",
@@ -698,7 +734,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ xG et passes
     dict(
-        id="xg", portes=["performance", "data-ia"], ordre={"performance": 17, "data-ia": 10, "tout": 18},
+        id="xg", portes=["performance", "data-ia"], ordre={"performance": 18, "data-ia": 10, "tout": 19},
         annee="2026", stack=["Python", "pandas", "mplsoccer", "networkx", "Streamlit"],
         titre=("xG, profils de tir et réseaux de passes", "xG, shooting profiles and passing networks"),
         question=("Qui crée de vraies occasions, et par où passe le jeu ?",
@@ -731,7 +767,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ MPG
     dict(
-        id="mpg", portes=["data-ia"], ordre={"data-ia": 3, "tout": 19},
+        id="mpg", portes=["data-ia"], ordre={"data-ia": 3, "tout": 20},
         annee="2026", stack=["Python", "API", "PuLP", "Streamlit", "unittest"],
         titre=("MPG Optimizer : collecte automatisée et optimisation", "MPG Optimizer: automated collection and optimisation"),
         question=("Peut-on composer la meilleure équipe sous contrainte de budget à partir de données croisées ?",
@@ -757,7 +793,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ World Cup
     dict(
-        id="wc", portes=["data-ia"], ordre={"data-ia": 9, "tout": 20},
+        id="wc", portes=["data-ia"], ordre={"data-ia": 9, "tout": 21},
         annee="2026", stack=["Python", "NumPy", "pandas", "SciPy", "Streamlit"],
         titre=("World Cup 2026 Predictor : modèle de Poisson", "World Cup 2026 Predictor: Poisson model"),
         question=("Un modèle simple fait-il mieux que les cotes des bookmakers ?",

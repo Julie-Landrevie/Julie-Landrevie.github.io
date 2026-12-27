@@ -51,7 +51,7 @@ METHODE = [
 
 from projets import PROJETS, AUTRES  # noqa: E402
 
-TESTS = {"mpg-optimizer": 33, "womens-football-studies": 59, "vestiaire-metrics": 21, "pass-network": 18, "lois-du-jeu-ia": 17,
+TESTS = {"mpg-optimizer": 33, "womens-football-studies": 66, "vestiaire-metrics": 21, "pass-network": 18, "lois-du-jeu-ia": 17,
          "womens-football-opportunity": 17, "scoutpro-football": 10, "womens-league-simulator": 25}
 
 NULS = [
@@ -89,6 +89,9 @@ NULS = [
     (("Après le grand stade, pas de hausse visible au stade habituel", "After the big stadium, no visible rise at the usual ground"),
      ("×0,90 [×0,77 ; ×1,04] pour les matchs suivants de la même saison, en WSL, à adversaire et mois comparables.",
       "×0.90 [×0.77; ×1.04] for the following matches of the same season, in the WSL, for similar opponents and months."), "grand-stade"),
+    (("Donner une valeur aux actions défensives ne les rend pas fiables plus vite", "Valuing defensive actions does not make them reliable sooner"),
+     ("Fiabilité de 0,44 [0,37 ; 0,51] pour la valeur nette, contre 0,81 [0,79 ; 0,83] pour le simple nombre d'actions, sur 1 106 joueuses-saisons. Des valeurs distribuées au hasard donnent 0,37.",
+      "Reliability of 0.44 [0.37; 0.51] for net value, against 0.81 [0.79; 0.83] for the plain number of actions, over 1,106 player-seasons. Values dealt at random give 0.37."), "actions-defensives"),
     (("Les buts sur corner ne se répètent pas d'une saison à l'autre", "Goals from corners do not repeat from season to season"),
      ("Lien de 0,06 [−0,18 ; 0,22] entre une saison et la suivante, sur 79 paires en NWSL (2017-2026). Le reste du jeu, lui, se répète en partie (xG hors corners : 0,61).",
       "A 0.06 link [−0.18; 0.22] between one season and the next, over 79 pairs in the NWSL (2017–2026). The rest of the game does repeat in part (xG outside corners: 0.61)."), "corners"),
@@ -131,6 +134,8 @@ PREUVES = [
      "corners", "https://github.com/Julie-Landrevie/womens-football-studies/blob/main/results/study8_women_men_reliability.csv", "study8_women_men_reliability.csv"),
     ("−1,1", ("xG pour 100 corners : joué court contre direct, à même équipe et même score", "xG per 100 corners: played short against direct, same team and score"),
      "corners", "https://github.com/Julie-Landrevie/womens-football-studies/blob/main/results/study8_risk.csv", "study8_risk.csv"),
+    ("840", ("Minutes pour que le nombre d'actions défensives soit fiable, à poste égal (4 580 pour leur valeur nette)", "Minutes before the number of defensive actions is reliable, same role (4,580 for their net value)"),
+     "actions-defensives", "https://github.com/Julie-Landrevie/womens-football-studies/blob/main/results/study9_reliability.csv", "study9_reliability.csv"),
     ("+0,37", ("Lien entre classement en pressions et possession de l'équipe, même après correction par zone", "Link between pressures ranking and team possession, even after zone correction"),
      "opportunites", GH + "/womens-football-opportunity/blob/main/outputs/comparaison/tables/zone_dependance_possession.csv", "zone_dependance_possession.csv"),
     ("×1,33", ("Pressions par minute d'une remplaçante, comparée à elle-même titulaire sur la même fenêtre de match", "Pressures per minute for a substitute, compared with herself as a starter over the same match window"),
