@@ -529,16 +529,54 @@ PROJETS = [
                "Over half of a player's matches, the number of actions even announces the value of the other half better than the value itself (0.36 against 0.28)."],
               [("etudes_defense_minutes.webp", "Minutes nécessaires pour une fiabilité de 0,7, selon la mesure (graphique en anglais).", "Minutes needed for a reliability of 0.7, by measure.")]),
             S("Fiable, mais est-ce juste ? Faire plus d'actions n'est pas défendre mieux", "Reliable, but is it right? Making more actions is not defending better",
-              ["Il n'existe pas de référence parfaite pour dire qui défend bien. J'ai donc fixé deux critères avant de calculer : la sélection en équipe nationale pour le Mondial ou l'Euro suivant (329 défenseures, 56 sélectionnées, à pays et poste égaux) et le xG concédé par l'équipe dans d'autres matchs (97 équipes-saisons).",
+              ["Il n'existe pas de référence parfaite pour dire qui défend bien. J'ai donc fixé deux critères avant de calculer : la sélection en équipe nationale pour le Mondial ou l'Euro suivant (277 défenseures sur 329 saisons, dont 47 sélectionnées, à pays et poste égaux) et le xG concédé par l'équipe dans d'autres matchs (97 équipes-saisons).",
                "Les défenseures sélectionnées font moins d'actions que les autres (−0,45 écart-type, IC 95 % −0,69 à −0,20), et les équipes qui en font plus concèdent plus. La valeur nette a le même défaut. La mesure la plus prometteuse compare les actions d'une joueuse à ce que ses zones demandent : elle va dans le bon sens sur les deux critères et dans les cinq championnats.",
                "Aucune mesure ne sépare pourtant la joueuse de son club : une fois la force du club retirée, tous les écarts disparaissent, même pour les passes qui servaient de témoin. Pour un staff : ne pas classer des défenseures au nombre d'actions, partir des actions rapportées à ce que leurs zones demandent, et finir à la vidéo."],
-              ["There is no perfect reference for who defends well. So I set two criteria before computing anything: selection for the next World Cup or Euro (329 defenders, 56 selected, same country and role) and the xG conceded by the team in other matches (97 team-seasons).",
+              ["There is no perfect reference for who defends well. So I set two criteria before computing anything: selection for the next World Cup or Euro (277 defenders over 329 player-seasons, 47 of them selected, same country and role) and the xG conceded by the team in other matches (97 team-seasons).",
                "Selected defenders make fewer actions than the others (−0.45 standard deviation, 95% CI −0.69 to −0.20), and teams that make more concede more. Net value has the same defect. The most promising measure compares a player's actions with what her zones ask for: it points the right way on both criteria and in all five leagues.",
                "Yet no measure separates the player from her club: once the strength of the club is removed, every gap disappears, even for the passes used as a control. For a staff: do not rank defenders by number of actions, start from actions against what their zones ask for, and finish on video."],
               [("etudes_defense_juste.webp", "Défenseures sélectionnées comparées aux autres, pour chaque mesure (graphique en anglais).", "Selected defenders compared with the others, for each measure.")]),
         ],
         limites=("La sélection juge toute la joueuse, pas seulement sa défense, et porte sur peu de cas dans certains championnats. Un petit écart entre joueuses d'un même club n'est pas exclu. Les événements ne voient pas ce qui a été empêché. C'est un modèle de valeur parmi d'autres ; des données de tracking pourraient faire mieux. Une seule saison par championnat hors WSL. Données : StatsBomb Open Data.",
                  "Selection judges the whole player, not only her defending, and rests on few cases in some leagues. A small gap between players of the same club cannot be ruled out. Events do not see what was prevented. This is one value model among others; tracking data could do better. One season per league outside the WSL. Data: StatsBomb Open Data."),
+        liens=[("Code ↗", "Code ↗", GH + "/womens-football-studies")],
+    ),
+    # ------------------------------------------------------------------ étude courte : changer de club
+    dict(
+        id="changer-de-club", portes=["performance", "data-ia"], ordre={"performance": 15, "data-ia": 12, "tout": 16},
+        annee="2026", stack=["Python", "pandas", "scikit-learn", "pytest", "StatsBomb Open Data"],
+        titre=("Quand une joueuse change de club, quelles statistiques la suivent ?",
+               "When a player changes club, which statistics follow her?"),
+        question=("Un club recrute une joueuse sur ses chiffres. Mais ces chiffres décrivent-ils la joueuse, ou l'équipe qu'elle quitte ?",
+                  "A club signs a player on her numbers. But do those numbers describe the player, or the team she is leaving?"),
+        chiffres=[
+            (("0,82", "0.82"), ("part de l'écart de niveau entre ses deux clubs qui se retrouve dans ses passes réussies ; 1 = elle prend le niveau de sa nouvelle équipe (IC 95 % 0,67 à 0,98)",
+                                "share of the gap between her two clubs found in her completed passes; 1 = she takes the level of her new team (95% CI 0.67 to 0.98)")),
+            (("0,87 → 0,64", "0.87 → 0.64"), ("lien entre deux saisons pour la conduite de balle : joueuses restées au club, puis joueuses parties",
+                                              "link between two seasons for ball carrying: players who stayed, then players who left")),
+            (("107", "107"), ("joueuses suivies dans deux clubs ou plus, sur neuf saisons de championnat",
+                              "players followed in two clubs or more, over nine league seasons")),
+        ],
+        sections=[
+            S("Les passes et les conduites prennent surtout le niveau du nouveau club", "Passes and carries mostly take the level of the new club",
+              ["Je compare ce que la joueuse a changé à l'écart de niveau entre ses anciennes et ses nouvelles coéquipières, à poste égal. À 0, la statistique reste à elle ; à 1, elle prend le niveau de l'équipe. Résultat : 0,82 pour les passes réussies, 0,72 pour les conduites, et la moitié environ pour les passes progressives (0,51).",
+               "En clair : quand le nouveau club est nettement plus haut en passes, elle en réussit 9,8 de plus pour 90 minutes, et 85 % des joueuses progressent. Quand il est nettement plus bas, elle en perd 8,2.",
+               "Pour les dribbles, les tacles, les interceptions et les duels, les coéquipières ne se ressemblent presque pas : il n'y a pas de niveau d'équipe à prendre."],
+              ["I compare what the player changed with the gap in level between her old and new teammates, for the same role. At 0 the statistic stays hers; at 1 she takes the level of the team. Result: 0.82 for completed passes, 0.72 for carries, and about half for progressive passes (0.51).",
+               "In plain numbers: when the new club ranks clearly higher for passing, she completes 9.8 more per 90 minutes, and 85% of the players go up. When it ranks clearly lower, she loses 8.2.",
+               "For dribbles, tackles, interceptions and duels, teammates hardly look alike: there is no team level to take."],
+              [("etudes_club_part.webp", "Part de l'écart entre les deux équipes retrouvée dans les chiffres de la joueuse, par statistique (graphique en anglais).", "Share of the gap between the two teams found in the player's own numbers, by statistic.")]),
+            S("Mon pronostic n'est pas confirmé", "My prediction is not confirmed",
+              ["J'avais annoncé avant le calcul que les passes et les conduites suivraient mieux la joueuse que les actions défensives. Ces données ne le montrent pas : après un changement de club, toutes les familles sont proches (0,59 à 0,70). La perte est nette pour les conduites et les passes, pas prouvée pour les autres.",
+               "Autre leçon : la mesure défensive la plus prometteuse de l'étude précédente, les actions rapportées à ce que demandent ses zones, vient en grande partie du club (0,87).",
+               "Contrôle décisif : chez les joueuses restées dans un club dont le niveau a changé, donc sans choix de carrière, la part est de 1,00 pour les passes réussies (IC 95 % 0,57 à 1,40). Pour recruter : comparer d'abord les volumes de passes d'une joueuse à ceux de ses coéquipières, puis à ceux des autres."],
+              ["Before computing anything, I announced that passing and carrying would follow the player better than defending. These data do not show it: after a move, all families are close (0.59 to 0.70). The loss is clear for carrying and passing, not proven for the others.",
+               "Another lesson: the most promising defensive measure of the previous study, actions against what her zones ask for, comes largely from the club (0.87).",
+               "The decisive check: among players who stayed in a club whose level changed, so with no career choice involved, the share is 1.00 for completed passes (95% CI 0.57 to 1.40). For recruitment: compare a player's passing volume with her teammates' first, then with other players'."],
+              [("etudes_club_restees.webp", "Lien entre deux saisons, joueuses restées et joueuses parties, par famille de statistiques (graphique en anglais).", "Link between two seasons, players who stayed and players who left, by family of statistics.")]),
+        ],
+        limites=("Les joueuses qui partent ne sont pas prises au hasard : une joueuse en progrès peut rejoindre un club plus fort. Une sur quatre change de poste, et beaucoup de changements ont trois ans d'écart ou plus. Les intervalles restent larges statistique par statistique. Les chiffres décrivent un volume et un style, pas une qualité. Championnat de France absent, faute de données ouvertes. Données : StatsBomb Open Data.",
+                 "Players who move are not drawn at random: a player who improves may join a stronger club. One in four changes role, and many moves are three years apart or more. Intervals stay wide for a single statistic. The numbers describe volume and style, not quality. The French league is missing, as it has no open data. Data: StatsBomb Open Data."),
         liens=[("Code ↗", "Code ↗", GH + "/womens-football-studies")],
     ),
     # ------------------------------------------------------------------ Lois du Jeu
@@ -630,7 +668,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ tennis de table
     dict(
-        id="tennis", portes=["performance"], ordre={"performance": 15, "tout": 16},
+        id="tennis", portes=["performance"], ordre={"performance": 16, "tout": 17},
         annee="2025", stack=["Dartfish", "Panneau de codage", "Mesure d'angles", "Excel"],
         stack_en=["Dartfish", "Coding panel", "Angle measurement", "Excel"],
         titre=("Rapport de match : finale de tennis de table codée point par point",
@@ -669,7 +707,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ tracking
     dict(
-        id="tracking", portes=["performance", "data-ia"], ordre={"performance": 16, "data-ia": 8, "tout": 17},
+        id="tracking", portes=["performance", "data-ia"], ordre={"performance": 17, "data-ia": 8, "tout": 18},
         annee="2026", stack=["Python", "pandas", "NumPy", "Plotly", "Streamlit"],
         titre=("Intensité physique et données de tracking", "Physical intensity from tracking data"),
         question=("Une vitesse mesurée est-elle physiquement possible avant d'être interprétée ?",
@@ -704,7 +742,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ ScoutPro
     dict(
-        id="scoutpro", portes=["performance"], ordre={"performance": 17, "tout": 18},
+        id="scoutpro", portes=["performance"], ordre={"performance": 18, "tout": 19},
         apercu="scout_caicedo_1.webp",
         annee="2026", stack=["Python", "pandas", "Streamlit", "Plotly", "pytest", "StatsBomb Open Data"],
         titre=("ScoutPro : profils de joueuses et de joueurs pour le recrutement",
@@ -742,7 +780,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ xG et passes
     dict(
-        id="xg", portes=["performance", "data-ia"], ordre={"performance": 18, "data-ia": 10, "tout": 19},
+        id="xg", portes=["performance", "data-ia"], ordre={"performance": 19, "data-ia": 10, "tout": 20},
         annee="2026", stack=["Python", "pandas", "mplsoccer", "networkx", "Streamlit"],
         titre=("xG, profils de tir et réseaux de passes", "xG, shooting profiles and passing networks"),
         question=("Qui crée de vraies occasions, et par où passe le jeu ?",
@@ -775,7 +813,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ MPG
     dict(
-        id="mpg", portes=["data-ia"], ordre={"data-ia": 3, "tout": 20},
+        id="mpg", portes=["data-ia"], ordre={"data-ia": 3, "tout": 21},
         annee="2026", stack=["Python", "API", "PuLP", "Streamlit", "unittest"],
         titre=("MPG Optimizer : collecte automatisée et optimisation", "MPG Optimizer: automated collection and optimisation"),
         question=("Peut-on composer la meilleure équipe sous contrainte de budget à partir de données croisées ?",
@@ -801,7 +839,7 @@ PROJETS = [
     ),
     # ------------------------------------------------------------------ World Cup
     dict(
-        id="wc", portes=["data-ia"], ordre={"data-ia": 9, "tout": 21},
+        id="wc", portes=["data-ia"], ordre={"data-ia": 9, "tout": 22},
         annee="2026", stack=["Python", "NumPy", "pandas", "SciPy", "Streamlit"],
         titre=("World Cup 2026 Predictor : modèle de Poisson", "World Cup 2026 Predictor: Poisson model"),
         question=("Un modèle simple fait-il mieux que les cotes des bookmakers ?",

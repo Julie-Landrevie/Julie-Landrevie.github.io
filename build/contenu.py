@@ -51,7 +51,7 @@ METHODE = [
 
 from projets import PROJETS, AUTRES  # noqa: E402
 
-TESTS = {"mpg-optimizer": 33, "womens-football-studies": 71, "vestiaire-metrics": 21, "pass-network": 18, "lois-du-jeu-ia": 17,
+TESTS = {"mpg-optimizer": 33, "womens-football-studies": 76, "vestiaire-metrics": 21, "pass-network": 18, "lois-du-jeu-ia": 17,
          "womens-football-opportunity": 17, "scoutpro-football": 10, "womens-league-simulator": 25}
 
 NULS = [
@@ -89,6 +89,9 @@ NULS = [
     (("Après le grand stade, pas de hausse visible au stade habituel", "After the big stadium, no visible rise at the usual ground"),
      ("×0,90 [×0,77 ; ×1,04] pour les matchs suivants de la même saison, en WSL, à adversaire et mois comparables.",
       "×0.90 [×0.77; ×1.04] for the following matches of the same season, in the WSL, for similar opponents and months."), "grand-stade"),
+    (("Les passes ne suivent pas mieux une joueuse que les actions défensives", "Passing does not follow a player better than defending"),
+     ("Je l'avais annoncé avant le calcul. Après un changement de club, l'écart entre les deux est de 0,03 [−0,08 ; 0,15] : aucune famille de statistiques ne voyage mieux qu'une autre.",
+      "I had announced it before computing. After a change of club, the gap between the two is 0.03 [−0.08; 0.15]: no family of statistics travels better than another."), "changer-de-club"),
     (("Faire plus d'actions défensives n'est pas un signe de meilleure défenseure", "Making more defensive actions is not a sign of a better defender"),
      ("Les défenseures sélectionnées en équipe nationale en font moins (−0,45 écart-type [−0,69 ; −0,20]). Une fois la force du club retirée, aucune des sept mesures ne les distingue.",
       "Defenders selected for their country make fewer (−0.45 standard deviation [−0.69; −0.20]). Once the strength of the club is removed, none of the seven measures tells them apart."), "actions-defensives"),
@@ -137,6 +140,8 @@ PREUVES = [
      "corners", "https://github.com/Julie-Landrevie/womens-football-studies/blob/main/results/study8_women_men_reliability.csv", "study8_women_men_reliability.csv"),
     ("−1,1", ("xG pour 100 corners : joué court contre direct, à même équipe et même score", "xG per 100 corners: played short against direct, same team and score"),
      "corners", "https://github.com/Julie-Landrevie/womens-football-studies/blob/main/results/study8_risk.csv", "study8_risk.csv"),
+    ("0,82", ("Part de l'écart de niveau entre deux clubs retrouvée dans les passes réussies d'une joueuse qui en change", "Share of the gap between two clubs found in the completed passes of a player who moves"),
+     "changer-de-club", "https://github.com/Julie-Landrevie/womens-football-studies/blob/main/results/study10_share_taken.csv", "study10_share_taken.csv"),
     ("840", ("Minutes pour que le nombre d'actions défensives soit fiable, à poste égal (4 580 pour leur valeur nette)", "Minutes before the number of defensive actions is reliable, same role (4,580 for their net value)"),
      "actions-defensives", "https://github.com/Julie-Landrevie/womens-football-studies/blob/main/results/study9_reliability.csv", "study9_reliability.csv"),
     ("+0,37", ("Lien entre classement en pressions et possession de l'équipe, même après correction par zone", "Link between pressures ranking and team possession, even after zone correction"),
