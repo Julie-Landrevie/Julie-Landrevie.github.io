@@ -1,25 +1,25 @@
 # julie-landrevie.github.io
 
-Portfolio de Julie Landrevie : data, performance et IA appliquées au football (football féminin en priorité).
+Portfolio of Julie Landrevie: data, performance and AI applied to football (women's football first).
 
-- **Deux portes d'entrée** : `#performance` (performance et football féminin) et `#data-ia` (data et IA).
-- **Deux langues** : bouton FR / EN, ou `?lang=en` dans l'adresse.
-- **Glossaire**, registre des preuves (chaque chiffre renvoie au fichier qui le produit), résultats nuls publiés.
+- **Two entry points**: `#performance` (performance and women's football) and `#data-ia` (data and AI).
+- **Two languages**: FR / EN button, or `?lang=en` in the address.
+- **Glossary**, record of evidence (each figure points to the file that produces it), null results published.
 
-Liens à donner dans une candidature :
-- performance : https://julie-landrevie.github.io/#performance
-- data et IA : https://julie-landrevie.github.io/#data-ia
-- en anglais : https://julie-landrevie.github.io/?lang=en#performance
+Links:
+- performance: https://julie-landrevie.github.io/?lang=en#performance
+- data and AI: https://julie-landrevie.github.io/?lang=en#data-ia
+- in French: https://julie-landrevie.github.io/
 
-## Modifier le site
+## Editing the website
 
-Les études détaillées sont dans `build/projets.py` (français et anglais côte à côte) ; le reste du contenu (portes, méthode, résultats nuls, preuves, glossaire, parcours) dans `build/contenu.py` ; la mise en page dans `build/gabarit.html`.
-Après une modification :
+The detailed studies are in `build/projets.py` (French and English side by side); the rest of the content (entry points, method, null results, evidence, glossary, background) in `build/contenu.py`; the layout in `build/gabarit.html`.
+After a change:
 
 ```bash
-python3 build/build.py   # régénère index.html ; les compteurs sont recalculés
+python3 build/build.py   # rebuilds index.html; the counters are recomputed
 ```
 
-Ajouter un projet = ajouter une entrée dans `PROJETS` de `build/projets.py` (question, chiffres, sections, visuels, limites, liens) et, si besoin, des lignes dans `NULS` et `PREUVES` de `build/contenu.py`.
+Adding a project = adding an entry to `PROJETS` in `build/projets.py` (question, figures, sections, visuals, limits, links) and, if needed, lines in `NULS` and `PREUVES` of `build/contenu.py`.
 
-Charte : fond #f6f1e7, DM Serif Display + Lato, vert d'eau #0d8f84, une seule mise en avant rouille #cc4a12.
+Visual identity: background #f6f1e7, DM Serif Display + Lato, teal #0d8f84, a single rust highlight #cc4a12.

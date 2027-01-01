@@ -52,7 +52,7 @@ METHODE = [
 from projets import PROJETS, AUTRES  # noqa: E402
 
 TESTS = {"mpg-optimizer": 33, "womens-football-studies": 76, "vestiaire-metrics": 21, "pass-network": 18, "lois-du-jeu-ia": 17,
-         "womens-football-opportunity": 17, "scoutpro-football": 10, "womens-league-simulator": 25}
+         "womens-football-opportunity": 17, "scoutpro-football": 10, "womens-league-simulator": 26}
 
 NULS = [
     (("Le wellness n'anticipe pas les blessures déclarées", "Wellness does not anticipate reported injuries"),
@@ -112,10 +112,10 @@ NULS = [
 PREUVES = [
     ("22 % → 0", ("réponses fausses sans / avec le livret", "wrong answers without / with the booklet"), "lois", GH + "/lois-du-jeu-ia/blob/main/outputs/comparaison.md", "outputs/comparaison.md"),
     ("94 %", ("réponses exactes, version 2", "correct answers, version 2"), "lois", GH + "/lois-du-jeu-ia/blob/main/outputs/comparaison.md", "outputs/comparaison.md"),
-    ("98 %", ("ACWR recalculé fidèle à la source", "recomputed ACWR matches the source"), "charge", GH + "/womens-football-load-monitoring#résultats-sur-soccermon-50-joueuses-2-équipes-20202021", "README, Résultats"),
-    ("13–16", ("épisodes d'alerte par joueuse et par an", "alert episodes per player per year"), "charge", GH + "/womens-football-load-monitoring#résultats-sur-soccermon-50-joueuses-2-équipes-20202021", "README, Résultats"),
-    ("43 → 15 %", ("séances de match sans sprint", "match sessions with no sprint"), "vestiaire", GH + "/vestiaire-metrics#résultats-sur-soccermon", "README, Résultats"),
-    ("0,96", ("corrélation de rang entre seuils", "rank correlation between thresholds"), "vestiaire", GH + "/vestiaire-metrics#résultats-sur-soccermon", "README, Résultats"),
+    ("98 %", ("ACWR recalculé fidèle à la source", "recomputed ACWR matches the source"), "charge", GH + "/womens-football-load-monitoring#results-on-soccermon-50-players-2-teams-20202021", "README, Résultats"),
+    ("7–11", ("épisodes d'alerte par joueuse et par an", "alert episodes per player per year"), "charge", GH + "/womens-football-load-monitoring#results-on-soccermon-50-players-2-teams-20202021", "README, Résultats"),
+    ("43 → 15 %", ("séances de match sans sprint", "match sessions with no sprint"), "vestiaire", GH + "/vestiaire-metrics#results-on-soccermon", "README, Résultats"),
+    ("0,96", ("corrélation de rang entre seuils", "rank correlation between thresholds"), "vestiaire", GH + "/vestiaire-metrics#results-on-soccermon", "README, Résultats"),
     ("520", ("joueurs croisés MPG × FBref", "players matched MPG × FBref"), "mpg", GH + "/mpg-optimizer", "README"),
     ("24,8 %", ("chances de titre de l'Espagne selon le modèle", "Spain's title chance per the model"), "wc", GH + "/world-cup-predictor", "README"),
     ("39,8 %", ("Part du xG hors penalty née des phases arrêtées jouées dans la moitié adverse, femmes et hommes", "Share of non-penalty xG from set pieces taken in the opponent's half, women and men"),
